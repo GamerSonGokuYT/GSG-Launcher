@@ -1,0 +1,12 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/LauncherElements.kt": [
+[
+"import androidx.compose.ui.unit.dp\nimport androidx.lifecycle.compose.collectAsStateWithLifecycle\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.coroutine.TaskSystem\nimport com.movtery.zalithlauncher.game.account.Account\nimport com.movtery.zalithlauncher.game.account.AccountsManager\n",
+"import androidx.compose.ui.unit.dp\nimport androidx.lifecycle.compose.collectAsStateWithLifecycle\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.gsg.GsgGlassMode\nimport com.movtery.zalithlauncher.gsg.LocalGsgStyle\nimport com.movtery.zalithlauncher.coroutine.TaskSystem\nimport com.movtery.zalithlauncher.game.account.Account\nimport com.movtery.zalithlauncher.game.account.AccountsManager\n"
+],
+[
+"        viewModel.isImage -> BackgroundContentKind.STATIC_IMAGE\n        else -> BackgroundContentKind.NONE\n    }\n    val blurDecision = resolveBackgroundBlur(contentKind, blur, opacity)\n    val backgroundBlurEnabled = backgroundMode && blurDecision.enabled\n    val backgroundFrame = viewModel.blurredBackgroundFrame\n    val density = LocalDensity.current\n",
+"        viewModel.isImage -> BackgroundContentKind.STATIC_IMAGE\n        else -> BackgroundContentKind.NONE\n    }\n    //GSG: Lite modda video/GIF arka planlarda kare başına cam yakalama (capture + blur) yapılmaz;\n    //kartlar renk katmanıyla çizilir. Bu, FPS ve pil tüketimi için en büyük kazanımdır.\n    val glassLite = LocalGsgStyle.current.glassMode == GsgGlassMode.LITE\n    val rawBlurDecision = resolveBackgroundBlur(contentKind, blur, opacity)\n    val blurDecision = if (glassLite && rawBlurDecision.captureFrames) {\n        rawBlurDecision.copy(captureFrames = false)\n    } else {\n        rawBlurDecision\n    }\n    val backgroundBlurEnabled = backgroundMode && blurDecision.enabled\n    val backgroundFrame = viewModel.blurredBackgroundFrame\n    val density = LocalDensity.current\n"
+]
+]
+}

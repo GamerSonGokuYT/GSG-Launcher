@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_widget_tips">
+        <item>Kenarlarda blok koyarken düşmemek için çömel.</item>
+        <item>Yere koyulan bir kova su düşme hasarını iptal eder.</item>
+        <item>Mağaraya girmeden önce yanında birkaç meşale ya da fener taşı.</item>
+        <item>Yatakta uyumak doğma noktanı belirler.</item>
+        <item>Cevher ve camı bozulmadan almak için İpeksi Dokunuş kazması kullan.</item>
+        <item>Balık tutarken sabit durmak için teknenin kenarında çömel.</item>
+        <item>Ağır mod paketleri için yeterli RAM ayır ama hepsini verme.</item>
+        <item>Oyun takılıyorsa görüş mesafesini düşür.</item>
+        <item>Modları güncellemeden önce dünyalarını yedekle.</item>
+        <item>En değerli eşyaların için bir ender sandığı kullan.</item>
+        <item>Köylüler iş istasyonlarına ulaşabildiklerinde takaslarını yeniler.</item>
+        <item>Cevheri yüksek fırınla iki kat hızlı eritebilirsin.</item>
+    </string-array>
+</resources>

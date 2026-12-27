@@ -1,0 +1,17 @@
+ZalithLauncher\src\main\java\com\movtery\zalithlauncher\gsg\GsgGlassKit.kt
+ZalithLauncher\src\main\java\com\movtery\zalithlauncher\gsg\GsgTouchEffect.kt
+ZalithLauncher\src\main\res\values\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-ar\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-es\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-fil\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-in\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-it\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-ja\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-ko\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-pt-rBR\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-ru\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-th\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-tr\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-vi\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-zh-rCN\gsg_g12_features_strings.xml
+ZalithLauncher\src\main\res\values-zh-rTW\gsg_g12_features_strings.xml

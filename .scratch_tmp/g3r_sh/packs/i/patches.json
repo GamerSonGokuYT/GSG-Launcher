@@ -1,0 +1,46 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/HomeGrid.kt": [
+[
+"import androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.Surface\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.DisposableEffect\n",
+"import androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.SmallFloatingActionButton\nimport androidx.compose.material3.Surface\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.DisposableEffect\n"
+],
+[
+"import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardSettingsHost\nimport com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardManager\nimport com.movtery.zalithlauncher.ui.theme.cardColor\nimport com.movtery.zalithlauncher.ui.theme.onCardColor\nimport kotlinx.coroutines.flow.distinctUntilChanged\n",
+"import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardSettingsHost\nimport com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardManager\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.AddWidgetDialog\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgetStore\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgets\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.WidgetEditHost\nimport com.movtery.zalithlauncher.ui.theme.cardColor\nimport com.movtery.zalithlauncher.ui.theme.onCardColor\nimport kotlinx.coroutines.flow.distinctUntilChanged\n"
+],
+[
+"    data object None : HomeCardOperation\n    /** 打开服务器卡片的设置对话框 */\n    data class ServerCardSettings(val cardId: String) : HomeCardOperation\n}\n\n/**\n",
+"    data object None : HomeCardOperation\n    /** 打开服务器卡片的设置对话框 */\n    data class ServerCardSettings(val cardId: String) : HomeCardOperation\n    /** 编辑小组件（便签、链接）的内容 */\n    data class WidgetEdit(val cardId: String, val typeId: String) : HomeCardOperation\n}\n\n/**\n"
+],
+[
+"    val scrollState = rememberScrollState()\n    //长按调整工具栏触发的卡片操作\n    var operation by remember { mutableStateOf<HomeCardOperation>(HomeCardOperation.None) }\n\n    // 播种持久化的用户卡片布局\n    LaunchedEffect(Unit) {\n",
+"    val scrollState = rememberScrollState()\n    //长按调整工具栏触发的卡片操作\n    var operation by remember { mutableStateOf<HomeCardOperation>(HomeCardOperation.None) }\n    //“添加小组件”对话框\n    var showAddWidget by remember { mutableStateOf(false) }\n\n    // 播种持久化的用户卡片布局\n    LaunchedEffect(Unit) {\n"
+],
+[
+"        state.onCardRemoved = { cardId ->\n            VersionCardManager.removeCard(cardId)\n            ServerCardManager.removeCard(cardId)\n        }\n    }\n\n",
+"        state.onCardRemoved = { cardId ->\n            VersionCardManager.removeCard(cardId)\n            ServerCardManager.removeCard(cardId)\n            HomeWidgetStore.remove(cardId)\n        }\n    }\n\n"
+],
+[
+"        ) {\n            AdjustingBar(\n                state = state,\n                onShowSettings = {\n                    operation = HomeCardOperation.ServerCardSettings(it)\n                }\n            )\n        }\n    }\n\n    HomeCardOperation(\n",
+"        ) {\n            AdjustingBar(\n                state = state,\n                onShowSettings = { cardId ->\n                    val typeId = state.cards.firstOrNull { it.id == cardId }?.type?.typeId\n                    operation = if (typeId == HomeCards.SERVER_CARD_TYPE_ID) {\n                        HomeCardOperation.ServerCardSettings(cardId)\n                    } else {\n                        HomeCardOperation.WidgetEdit(cardId, typeId ?: \"\")\n                    }\n                }\n            )\n        }\n\n        //添加小组件按钮（调整态时隐藏）\n        AnimatedVisibility(\n            visible = !state.isAdjusting,\n            enter = fadeIn(),\n            exit = fadeOut(),\n            modifier = Modifier\n                .align(Alignment.BottomEnd)\n                .navigationBarsPadding()\n                .padding(end = 12.dp, bottom = 12.dp)\n        ) {\n            SmallFloatingActionButton(\n                onClick = { showAddWidget = true },\n                containerColor = MaterialTheme.colorScheme.primaryContainer,\n                contentColor = MaterialTheme.colorScheme.onPrimaryContainer\n            ) {\n                Icon(\n                    painter = painterResource(R.drawable.ic_add),\n                    contentDescription = stringResource(R.string.home_widget_add)\n                )\n            }\n        }\n    }\n\n    if (showAddWidget) {\n        AddWidgetDialog(\n            onPick = { type ->\n                state.addCard(type)\n                showAddWidget = false\n            },\n            onDismiss = { showAddWidget = false }\n        )\n    }\n\n    HomeCardOperation(\n"
+],
+[
+"                onDismiss = { onChange(HomeCardOperation.None) }\n            )\n        }\n    }\n}\n\n",
+"                onDismiss = { onChange(HomeCardOperation.None) }\n            )\n        }\n        is HomeCardOperation.WidgetEdit -> {\n            WidgetEditHost(\n                typeId = operation.typeId,\n                cardId = operation.cardId,\n                onDismiss = { onChange(HomeCardOperation.None) }\n            )\n        }\n    }\n}\n\n"
+],
+[
+") {\n    val adjustingId = state.adjustingCardId\n    val isServerCard = remember(state.cards, adjustingId) {\n        state.cards.firstOrNull { it.id == adjustingId }?.type?.typeId == HomeCards.SERVER_CARD_TYPE_ID\n    }\n\n    Surface(\n",
+") {\n    val adjustingId = state.adjustingCardId\n    val isServerCard = remember(state.cards, adjustingId) {\n        val typeId = state.cards.firstOrNull { it.id == adjustingId }?.type?.typeId\n        typeId == HomeCards.SERVER_CARD_TYPE_ID || HomeWidgets.isEditable(typeId)\n    }\n\n    Surface(\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/HomeCards.kt": [
+[
+"import com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.ui.components.BackgroundCard\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardContent\nimport com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardContent\n\n/** 系统卡片（不可变更），由启动器自行提供并绘制在网格之外 */\n",
+"import com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.ui.components.BackgroundCard\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardContent\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgets\nimport com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardContent\n\n/** 系统卡片（不可变更），由启动器自行提供并绘制在网格之外 */\n"
+],
+[
+"    fun serverCardType(): CardType = serverCardType\n\n    /** 用户卡片类型注册表 */\n    val userCardTypes: List<CardType> = listOf(versionCardType, serverCardType)\n\n    /** 系统卡片（不可变更） */\n    fun systemCards(): List<SystemCard> = buildList {\n        if (BuildConfig.DEBUG) {\n            add(debugWarningCard())\n        }\n    }\n\n    /**\n     * debug版本关不掉的警告，防止有人把测试版当正式版用 XD\n     */\n    private fun debugWarningCard() = SystemCard(id = \"system_debug_warning\") {\n        BackgroundCard(\n            modifier = Modifier.fillMaxWidth(),\n            shape = MaterialTheme.shapes.extraLarge\n        ) {\n            Column(\n                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),\n                verticalArrangement = Arrangement.spacedBy(8.dp)\n            ) {\n                Text(\n                    text = stringResource(R.string.generic_warning),\n                    style = MaterialTheme.typography.titleMedium\n                )\n                Text(\n                    text = stringResource(R.string.launcher_version_debug_warning, BuildKeys.LAUNCHER_NAME),\n                    style = MaterialTheme.typography.bodyMedium\n                )\n                Text(\n                    modifier = Modifier\n                        .alpha(0.8f)\n                        .align(Alignment.End),\n                    text = stringResource(R.string.launcher_version_debug_warning_cant_close),\n                    style = MaterialTheme.typography.bodySmall\n                )\n            }\n        }\n    }\n}\n",
+"    fun serverCardType(): CardType = serverCardType\n\n    /** 用户卡片类型注册表 */\n    val userCardTypes: List<CardType> = listOf(versionCardType, serverCardType) + HomeWidgets.cardTypes\n\n    /** 系统卡片（不可变更） */\n    fun systemCards(): List<SystemCard> = emptyList()\n}\n"
+]
+]
+}

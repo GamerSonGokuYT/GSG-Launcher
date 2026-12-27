@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_menu_option_hide_controls_loading">加载时隐藏控件</string>
+    <string name="game_menu_option_disable_loading_popup">Disable Loading Popup</string>
+</resources>

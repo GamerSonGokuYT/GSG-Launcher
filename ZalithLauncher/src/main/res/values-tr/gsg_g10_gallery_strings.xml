@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_gallery_open">Animasyonlu tema koleksiyonunu aç</string>
+    <string name="gsg_gallery_title">Animasyonlu temalar (%1$d)</string>
+    <string name="gsg_gallery_empty">Video bulunamadı. .mp4 dosyalarını assets/gsg_wallpapers/ klasörüne koyup yeniden derle.</string>
+    <string name="gsg_gallery_applied">Arka plan uygulandı</string>
+    <string name="gsg_gallery_apply_wallpaper">Arka plan olarak uygula</string>
+    <string name="gsg_gallery_apply_both">Arka planı ve renk temasını uygula</string>
+    <string name="gsg_gallery_apply_both_active">Arka planı uygula (renk teması zaten açık)</string>
+</resources>

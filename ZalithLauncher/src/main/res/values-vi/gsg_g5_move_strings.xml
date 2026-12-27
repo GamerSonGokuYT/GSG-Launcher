@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="versions_manage_move_versions">Di chuyển phiên bản</string>
+    <string name="versions_manage_move_versions_select_versions">Chọn phiên bản để di chuyển</string>
+    <string name="versions_manage_move_versions_select_target">Chọn thư mục trò chơi đích</string>
+    <string name="versions_manage_move_versions_summary">Xem lại việc di chuyển</string>
+    <string name="versions_manage_move_versions_progress">Đang di chuyển phiên bản…</string>
+    <string name="versions_manage_move_versions_no_versions">Không tìm thấy phiên bản nào (có thể tất cả phiên bản đều không có tính năng cách ly)</string>
+    <string name="versions_manage_move_versions_version_count">Đã chọn %1$d phiên bản</string>
+    <string name="versions_manage_move_versions_next">Tiếp theo</string>
+    <string name="versions_manage_move_versions_finish">Hoàn tất</string>
+    <string name="versions_manage_move_versions_from">Từ</string>
+    <string name="versions_manage_move_versions_to">Đến</string>
+    <string name="versions_manage_move_versions_moving">Đang di chuyển %1$s…</string>
+    <string name="versions_manage_move_versions_done">Di chuyển hoàn tất</string>
+    <string name="versions_manage_move_versions_failed">Di chuyển thất bại</string>
+    <string name="generic_default">Mặc định</string>
+</resources>

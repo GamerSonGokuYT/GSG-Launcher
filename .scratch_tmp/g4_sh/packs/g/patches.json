@@ -1,0 +1,24 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/game/GameScreen.kt": [
+[
+"\n            //控制布局层\n            val controlsOpacity by GameUiSettings.controlsOpacity.flow.collectAsStateWithLifecycle()\n            ControlBoxLayout(\n                modifier = Modifier.fillMaxSize(),\n                observedLayout = viewModel.observableLayout,\n                eventHandler = viewModel.eventHandler,\n",
+"\n            //控制布局层\n            val controlsOpacity by GameUiSettings.controlsOpacity.flow.collectAsStateWithLifecycle()\n            val hideControls = showGameInfo && GameUiSettings.hideControlsDuringLoading.state\n            if (!hideControls) ControlBoxLayout(\n                modifier = Modifier.fillMaxSize(),\n                observedLayout = viewModel.observableLayout,\n                eventHandler = viewModel.eventHandler,\n"
+],
+[
+"            versionName = version.getVersionName(),\n            versionInfo = version.getVersionInfo()?.getInfoString(),\n            renderer = version.rendererInfo,\n            visible = showGameInfo,\n            onClose = onInfoBoxClose\n        )\n\n",
+"            versionName = version.getVersionName(),\n            versionInfo = version.getVersionInfo()?.getInfoString(),\n            renderer = version.rendererInfo,\n            visible = showGameInfo && !GameUiSettings.disableLoadingPopup.state,\n            onClose = onInfoBoxClose\n        )\n\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/game/elements/GameMenuSubscreen.kt": [
+[
+"\n        item {\n            Spacer(modifier = Modifier.height(8.dp))\n        }\n\n        //开启菜单悬浮窗\n",
+"\n        item {\n            Spacer(modifier = Modifier.height(8.dp))\n        }\n\n        //加载弹出提示\n        item {\n            MenuSwitchButton(\n                modifier = Modifier.fillMaxWidth(),\n                text = stringResource(R.string.game_menu_option_disable_loading_popup),\n                switch = GameUiSettings.disableLoadingPopup.state,\n                onSwitch = { GameUiSettings.disableLoadingPopup.save(it) },\n                color = color,\n                contentColor = contentColor\n            )\n        }\n\n        //加载时隐藏控制布局\n        item {\n            MenuSwitchButton(\n                modifier = Modifier.fillMaxWidth(),\n                text = stringResource(R.string.game_menu_option_hide_controls_loading),\n                switch = GameUiSettings.hideControlsDuringLoading.state,\n                onSwitch = { GameUiSettings.hideControlsDuringLoading.save(it) },\n                color = color,\n                contentColor = contentColor\n            )\n        }\n\n        //开启菜单悬浮窗\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/setting/GameUiSettings.kt": [
+[
+"    val controlsOpacity = intSetting(\"controlsOpacity\", 100, 0..100)\n\n    /**\n     * 控制布局编辑器：是否开启控件吸附功能\n     */\n    val editorEnableWidgetSnap = boolSetting(\"editorEnableWidgetSnap\", true)\n",
+"    val controlsOpacity = intSetting(\"controlsOpacity\", 100, 0..100)\n\n    /**\n     * 游戏加载期间隐藏控制布局\n     */\n    val hideControlsDuringLoading = boolSetting(\"hideControlsDuringLoading\", true)\n\n    /**\n     * 禁用游戏加载弹出提示（GameInfoBox）\n     */\n    val disableLoadingPopup = boolSetting(\"disableLoadingPopup\", false)\n\n    /**\n     * 控制布局编辑器：是否开启控件吸附功能\n     */\n    val editorEnableWidgetSnap = boolSetting(\"editorEnableWidgetSnap\", true)\n"
+]
+]
+}

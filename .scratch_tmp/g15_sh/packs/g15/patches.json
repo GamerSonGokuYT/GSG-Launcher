@@ -1,0 +1,8 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/settings/AboutInfoScreen.kt": [
+[
+"                        }\n                    }\n                }\n            }\n        }\n    }\n",
+"                        }\n                    }\n                }\n            }\n\n            // GSG: resmi olmayan sürüm bildirimi (en altta)\n            animatedItem { ctx ->\n                com.movtery.zalithlauncher.gsg.GsgDisclaimerCard(modifier = Modifier.animated(ctx))\n            }\n        }\n    }\n"
+]
+]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_g8_auto_ram_title">Otomatik RAM</string>
+    <string name="gsg_g8_auto_ram_summary">Oyun başlarken boş RAM\'e göre bellek ayırır (yaklaşık %60, en az 1 GB). Kendi RAM değeri olan sürümler onu korur.</string>
+    <string name="gsg_g8_big_core_title">Büyük çekirdekleri zorla</string>
+    <string name="gsg_g8_big_core_summary">Oyunu en hızlı CPU çekirdeklerine sabitler. Bazı cihazlarda FPS artar, bazılarında ısınma artabilir.</string>
+    <string name="gsg_g8_mod_updates">%d güncelleme</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_g9_export_title">Ayarları dışa aktar</string>
+    <string name="gsg_g9_export_summary">Başlatıcı ayarlarını seçtiğin bir dosyaya kaydeder. Hesap, token, şifre ve API anahtarı asla dahil edilmez.</string>
+    <string name="gsg_g9_import_title">Ayarları içe aktar</string>
+    <string name="gsg_g9_import_summary">Dışa aktarılmış dosyadan ayarları yükler. Hesaplara dokunulmaz.</string>
+    <string name="gsg_g9_export_done">%d ayar dışa aktarıldı</string>
+    <string name="gsg_g9_import_done">%d ayar uygulandı. Tüm değişiklikler için başlatıcıyı yeniden aç.</string>
+    <string name="gsg_g9_transfer_failed">İşlem başarısız (geçersiz veya okunamayan dosya)</string>
+</resources>

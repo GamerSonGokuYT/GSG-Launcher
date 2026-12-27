@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_capes_delete_message">\"%s\" pelerinini silmek istediğinden emin misin?</string>
+    <string name="account_capes_delete_title">Pelerini Sil</string>
+    <string name="account_capes_favorite">Favorilere ekle</string>
+    <string name="account_capes_install">Pelerin Yükle</string>
+    <string name="account_capes_labynet_download_failed">İndirme başarısız: %s</string>
+    <string name="account_capes_labynet_downloaded">\"%s\" pelerini indirildi</string>
+    <string name="account_capes_labynet_failed">Pelerinler yüklenemedi: %s</string>
+    <string name="account_capes_labynet_no_capes">Bu hesap için pelerin bulunamadı.</string>
+    <string name="account_capes_labynet_title">Pelerin Galerisi</string>
+    <string name="account_capes_no_capes">Henüz pelerin yüklenmedi. Başlamak için \"Pelerin Yükle\"ye dokun.</string>
+    <string name="account_capes_none">Pelerin Yok</string>
+    <string name="account_capes_rename_hint">Pelerin adı</string>
+    <string name="account_capes_saved_toast">Pelerin koleksiyona kaydedildi</string>
+    <string name="account_capes_select">Pelerinler</string>
+    <string name="account_capes_select_title">Pelerinlerim</string>
+    <string name="account_capes_unfavorite">Favoriden çıkar</string>
+    <string name="account_change_cape_failed_to_import">Pelerin içe aktarılamadı: %s</string>
+    <string name="account_change_cape_upload">Galeriden Pelerin Yükle</string>
+</resources>

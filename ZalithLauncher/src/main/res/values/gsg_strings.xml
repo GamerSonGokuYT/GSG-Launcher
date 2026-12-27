@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color theme option in appearance settings: the GSG theme collection -->
+    <string name="theme_color_gsg">GSG Themes</string>
+    <!-- Settings card title for choosing the GSG theme -->
+    <string name="gsg_theme_title">GSG theme</string>
+    <!-- Summary under the GSG theme card -->
+    <string name="gsg_theme_summary">Colors are applied to every screen</string>
+    <!-- Settings card title for the glass effect level -->
+    <string name="gsg_glass_title">Liquid Glass mode</string>
+    <!-- Summary under the glass mode card -->
+    <string name="gsg_glass_summary">Auto picks Lite or Full from your device capability</string>
+    <!-- Glass mode option: automatic -->
+    <string name="gsg_glass_auto">Auto</string>
+    <!-- Glass mode option: lightweight -->
+    <string name="gsg_glass_lite">Lite (low GPU cost)</string>
+    <!-- Glass mode option: full effects -->
+    <string name="gsg_glass_full">Full (layered glass)</string>
+    <!-- Settings card title for card border style -->
+    <string name="gsg_border_title">Border style</string>
+    <!-- Summary under the border style card -->
+    <string name="gsg_border_summary">Borders follow the theme unless overridden</string>
+    <!-- Border option: use the theme border -->
+    <string name="gsg_border_follow_theme">Follow theme</string>
+    <!-- Border style name -->
+    <string name="gsg_border_minimal">Minimal</string>
+    <!-- Border style name -->
+    <string name="gsg_border_metallic_silver">Metallic silver</string>
+    <!-- Border style name -->
+    <string name="gsg_border_rgb_chroma">RGB / Chroma</string>
+    <!-- Border style name -->
+    <string name="gsg_border_gradient">Gradient</string>
+    <!-- Border style name -->
+    <string name="gsg_border_neon">Neon</string>
+    <!-- Border style name -->
+    <string name="gsg_border_gold">Gold</string>
+    <!-- Border style name -->
+    <string name="gsg_border_frost">Frost</string>
+    <!-- Border style name -->
+    <string name="gsg_border_none">None</string>
+    <!-- Title of the bundled video wallpaper list -->
+    <string name="gsg_wallpapers_title">Bundled wallpapers</string>
+    <!-- Summary of the bundled wallpaper list -->
+    <string name="gsg_wallpapers_summary">Applies the video and its matching theme</string>
+    <!-- Bundled wallpaper name -->
+    <string name="gsg_wallpaper_blue_event_horizon">Blue Event Horizon</string>
+    <!-- Bundled wallpaper name -->
+    <string name="gsg_wallpaper_white_singularity">White Singularity</string>
+    <!-- Bundled wallpaper name -->
+    <string name="gsg_wallpaper_crimson_ronin">Crimson Ronin</string>
+    <!-- Bundled wallpaper name -->
+    <string name="gsg_wallpaper_monochrome_nebula">Monochrome Nebula</string>
+    <!-- Toast when a bundled wallpaper fails to apply -->
+    <string name="gsg_toast_wallpaper_failed">Could not apply the wallpaper</string>
+    <!-- Title of the theme management card -->
+    <string name="gsg_manage_title">Manage themes</string>
+    <!-- Summary of the theme management card -->
+    <string name="gsg_manage_summary">Create, import, export or delete your themes</string>
+    <!-- Button and dialog title to create a theme -->
+    <string name="gsg_theme_create">Create theme</string>
+    <!-- Button to import themes from a JSON file -->
+    <string name="gsg_theme_import">Import themes</string>
+    <!-- Button to export themes to a JSON file -->
+    <string name="gsg_theme_export">Export themes</string>
+    <!-- Button to delete the selected custom theme -->
+    <string name="gsg_theme_delete">Delete current theme</string>
+    <!-- Button to restore the default theme -->
+    <string name="gsg_theme_reset">Back to default theme</string>
+    <!-- Theme dialog field label -->
+    <string name="gsg_field_name">Name</string>
+    <!-- Theme dialog field label -->
+    <string name="gsg_field_seed">Main color (#RRGGBB)</string>
+    <!-- Theme dialog field label -->
+    <string name="gsg_field_accent">Accent color</string>
+    <!-- Theme dialog field label -->
+    <string name="gsg_field_accent2">Second accent color</string>
+    <!-- Toast for invalid theme dialog input -->
+    <string name="gsg_toast_invalid_color">Enter a name and valid colors such as #1E6BFF</string>
+    <!-- Toast after importing themes; %d is the count -->
+    <string name="gsg_toast_imported">%d theme(s) imported</string>
+    <!-- Toast when theme import or export fails -->
+    <string name="gsg_toast_import_failed">The file could not be processed</string>
+    <!-- Toast after exporting themes -->
+    <string name="gsg_toast_exported">Themes exported</string>
+    <string name="account_add_server_quick_ely_by">Ely.by</string>
+    <string name="gsg_curseforge_key_title">CurseForge API key</string>
+    <string name="gsg_curseforge_key_summary_set">A key is set. Mod and modpack search/download from CurseForge is enabled. You can replace it below.</string>
+    <string name="gsg_curseforge_key_summary_missing">No key is set, so CurseForge downloads will not work. If you do not have a key, you can get one for free at console.curseforge.com.</string>
+    <string name="gsg_curseforge_key_label">API key</string>
+    <string name="gsg_curseforge_key_show">Show / hide key</string>
+    <string name="gsg_curseforge_key_save">Save key</string>
+    <string name="gsg_curseforge_key_get">Get a key (console.curseforge.com)</string>
+    <string name="gsg_curseforge_key_required">CurseForge API key required. Open Settings and enter your key in \"CurseForge API key\". Get one for free at console.curseforge.com.</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_aurora_green">Aurora Green</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_sunset_orange">Sunset Orange</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_violet_dream">Violet Dream</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_ocean_deep">Ocean Deep</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_emerald_forest">Emerald Forest</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_sakura_pink">Sakura Pink</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_gold_rush">Gold Rush</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_cyber_neon">Cyber Neon</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_rgb_chroma">RGB Chroma</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_midnight_ink">Midnight Ink</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_amoled_black">AMOLED Black</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_arctic_frost">Arctic Frost</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_lava_core">Lava Core</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_royal_purple">Royal Purple</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_mint_breeze">Mint Breeze</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_desert_dune">Desert Dune</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_steel_titan">Steel Titan</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_candy_pop">Candy Pop</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_toxic_lime">Toxic Lime</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_rose_gold">Rose Gold</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_paper_light">Paper Light</string>
+    <!-- Built-in GSG theme name -->
+    <string name="gsg_theme_name_graphite_pro">Graphite Pro</string>
+</resources>

@@ -1,0 +1,46 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/activities/VMActivity.kt": [
+[
+"import com.movtery.zalithlauncher.game.multirt.RuntimesManager\nimport com.movtery.zalithlauncher.game.plugin.PluginLoader\nimport com.movtery.zalithlauncher.game.renderer.Renderers\nimport com.movtery.zalithlauncher.game.sdl.SdlBridge\nimport com.movtery.zalithlauncher.game.version.installed.Version\nimport com.movtery.zalithlauncher.note_weaver.ui.NoteWeaverPanel\n",
+"import com.movtery.zalithlauncher.game.multirt.RuntimesManager\nimport com.movtery.zalithlauncher.game.plugin.PluginLoader\nimport com.movtery.zalithlauncher.game.renderer.Renderers\nimport com.movtery.zalithlauncher.game.version.installed.PlayTimeRepository\nimport com.movtery.zalithlauncher.game.sdl.SdlBridge\nimport com.movtery.zalithlauncher.game.version.installed.Version\nimport com.movtery.zalithlauncher.note_weaver.ui.NoteWeaverPanel\n"
+],
+[
+"                val config: LaunchConfig = bundle.getParcelableSafely(INTENT_GAME_CONFIG, LaunchConfig::class.java)\n                    ?: throw IllegalStateException(\"No launch config has been set.\")\n\n                val launcher = GameLauncher(\n                    activity = activity,\n                    config = config,\n                    onExit = { code, isSignal ->\n                        if (code == 0) {\n                            val finishedCount = MiscSettings.finishedGame.getValue()\n                            if (finishedCount < Int.MAX_VALUE)  {\n",
+"                val config: LaunchConfig = bundle.getParcelableSafely(INTENT_GAME_CONFIG, LaunchConfig::class.java)\n                    ?: throw IllegalStateException(\"No launch config has been set.\")\n\n                val sessionStartMs = System.currentTimeMillis()\n                val launcher = GameLauncher(\n                    activity = activity,\n                    config = config,\n                    onExit = { code, isSignal ->\n                        val sessionEndMs = System.currentTimeMillis()\n                        if (sessionEndMs > sessionStartMs) {\n                            MiscSettings.playTime.save(MiscSettings.playTime.getValue() + (sessionEndMs - sessionStartMs))\n                            PlayTimeRepository.recordSession(config.version.getVersionName(), sessionStartMs, sessionEndMs)\n                        }\n                        if (code == 0) {\n                            val finishedCount = MiscSettings.finishedGame.getValue()\n                            if (finishedCount < Int.MAX_VALUE)  {\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/NormalNavKey.kt": [
+[
+"        val logPath: String\n    ) : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.versions_overview_log)\n    }\n\n    /** 设置嵌套子屏幕 */\n",
+"        val logPath: String\n    ) : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.versions_overview_log)\n    }\n\n    /** 游戏统计屏幕 */\n    @Serializable data object GameStats : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.stats_game_stats)\n    }\n\n    /** 游戏时间统计屏幕 */\n    @Serializable data object PlayTimeStats : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.stats_play_time_title)\n    }\n\n    /** 设置嵌套子屏幕 */\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/main/MainScreen.kt": [
+[
+"import com.movtery.zalithlauncher.ui.screens.content.AccountManageScreen\nimport com.movtery.zalithlauncher.ui.screens.content.DownloadScreen\nimport com.movtery.zalithlauncher.ui.screens.content.FileSelectorScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LauncherScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LicenseScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LogViewScreen\n",
+"import com.movtery.zalithlauncher.ui.screens.content.AccountManageScreen\nimport com.movtery.zalithlauncher.ui.screens.content.DownloadScreen\nimport com.movtery.zalithlauncher.ui.screens.content.FileSelectorScreen\nimport com.movtery.zalithlauncher.ui.screens.content.GameStatsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.PlayTimeStatsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LauncherScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LicenseScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LogViewScreen\n"
+],
+[
+"                        screenKey = NormalNavKey.Multiplayer\n                    )\n                },\n                openFileManager = {\n                    eventViewModel.sendEvent(\n                        EventViewModel.Event.OpenFileManager(\n",
+"                        screenKey = NormalNavKey.Multiplayer\n                    )\n                },\n                toStatsScreen = {\n                    screenBackStackModel.mainScreen.removeAndNavigateTo(\n                        removes = screenBackStackModel.clearBeforeNavKeys,\n                        screenKey = NormalNavKey.GameStats\n                    )\n                },\n                openFileManager = {\n                    eventViewModel.sendEvent(\n                        EventViewModel.Event.OpenFileManager(\n"
+],
+[
+"    toSettingsScreen: () -> Unit,\n    toDownloadScreen: () -> Unit,\n    toMultiplayerScreen: () -> Unit,\n    openFileManager: () -> Unit,\n    changeExpandedState: () -> Unit,\n) {\n",
+"    toSettingsScreen: () -> Unit,\n    toDownloadScreen: () -> Unit,\n    toMultiplayerScreen: () -> Unit,\n    toStatsScreen: () -> Unit,\n    openFileManager: () -> Unit,\n    changeExpandedState: () -> Unit,\n) {\n"
+],
+[
+"                            contentDescription = stringResource(R.string.main_task_menu)\n                        )\n                    }\n                }\n\n                IconButton(\n",
+"                            contentDescription = stringResource(R.string.main_task_menu)\n                        )\n                    }\n                }\n\n                IconButton(\n                    onClick = toStatsScreen\n                ) {\n                    Icon(\n                        painter = painterResource(R.drawable.ic_schedule_outlined),\n                        contentDescription = stringResource(R.string.stats_game_stats)\n                    )\n                }\n\n                IconButton(\n"
+],
+[
+"                        backStackViewModel = screenBackStackModel,\n                    )\n                }\n            }\n        )\n    } else {\n",
+"                        backStackViewModel = screenBackStackModel,\n                    )\n                }\n                entry<NormalNavKey.GameStats> {\n                    GameStatsScreen(\n                        backStackViewModel = screenBackStackModel,\n                        onOpenPlayTimeStats = {\n                            screenBackStackModel.mainScreen.navigateTo(NormalNavKey.PlayTimeStats)\n                        }\n                    )\n                }\n                entry<NormalNavKey.PlayTimeStats> {\n                    PlayTimeStatsScreen(\n                        backStackViewModel = screenBackStackModel,\n                    )\n                }\n            }\n        )\n    } else {\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/setting/MiscSettings.kt": [
+[
+"     * 玩家结束运行游戏的次数\n     */\n    val finishedGame = intSetting(\"finishedGame\", 0)\n\n    /**\n     * 是否在打开启动器时，根据特定的运行游戏次数，显示赞助支持弹窗\n",
+"     * 玩家结束运行游戏的次数\n     */\n    val finishedGame = intSetting(\"finishedGame\", 0)\n\n    /**\n     * 玩家累计游玩时长（毫秒）\n     */\n    val playTime = longSetting(\"playTime\", 0L)\n\n    /**\n     * 是否在打开启动器时，根据特定的运行游戏次数，显示赞助支持弹窗\n"
+]
+]
+}

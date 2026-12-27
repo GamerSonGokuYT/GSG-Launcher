@@ -1,0 +1,102 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/activities/VMActivity.kt": [
+[
+"import com.movtery.zalithlauncher.game.launch.handler.JVMHandler\nimport com.movtery.zalithlauncher.game.multirt.RuntimesManager\nimport com.movtery.zalithlauncher.game.plugin.PluginLoader\nimport com.movtery.zalithlauncher.game.renderer.Renderers\nimport com.movtery.zalithlauncher.game.version.installed.PlayTimeRepository\nimport com.movtery.zalithlauncher.game.sdl.SdlBridge\n",
+"import com.movtery.zalithlauncher.game.launch.handler.JVMHandler\nimport com.movtery.zalithlauncher.game.multirt.RuntimesManager\nimport com.movtery.zalithlauncher.game.plugin.PluginLoader\nimport com.movtery.zalithlauncher.game.recorder.GameSurfaceRegistry\nimport com.movtery.zalithlauncher.game.renderer.Renderers\nimport com.movtery.zalithlauncher.game.version.installed.PlayTimeRepository\nimport com.movtery.zalithlauncher.game.sdl.SdlBridge\n"
+],
+[
+"    }\n\n    override fun onDestroy() {\n        cancelPendingSurfaceLaunch()\n        availableSurfaceTexture = null\n        surfaceGeneration++\n",
+"    }\n\n    override fun onDestroy() {\n        GameSurfaceRegistry.unregister()\n        cancelPendingSurfaceLaunch()\n        availableSurfaceTexture = null\n        surfaceGeneration++\n"
+],
+[
+"                        }\n                    }.also { texture ->\n                        gameTextureView = texture\n                    }\n                }\n            )\n",
+"                        }\n                    }.also { texture ->\n                        gameTextureView = texture\n                        GameSurfaceRegistry.register(texture)\n                    }\n                }\n            )\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/NormalNavKey.kt": [
+[
+"    /** 游戏时间统计屏幕 */\n    @Serializable data object PlayTimeStats : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.stats_play_time_title)\n    }\n\n    /** 设置嵌套子屏幕 */\n",
+"    /** 游戏时间统计屏幕 */\n    @Serializable data object PlayTimeStats : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.stats_play_time_title)\n    }\n\n    /** 录像管理屏幕 */\n    @Serializable data object Recordings : NormalNavKey {\n        @Contextual override val title: AndroidStringText = androidText(R.string.page_title_recordings)\n    }\n\n    /** 设置嵌套子屏幕 */\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/game/GameScreen.kt": [
+[
+"import com.movtery.zalithlauncher.ui.control.hotbarPercentage\nimport com.movtery.zalithlauncher.ui.control.input.TextInputMode\nimport com.movtery.zalithlauncher.ui.control.mouse.SwitchableMouseLayout\nimport com.movtery.zalithlauncher.ui.screens.game.elements.DraggableGameBall\nimport com.movtery.zalithlauncher.ui.screens.game.elements.ForceCloseOperation\nimport com.movtery.zalithlauncher.ui.screens.game.elements.GameMenuSubscreen\n",
+"import com.movtery.zalithlauncher.ui.control.hotbarPercentage\nimport com.movtery.zalithlauncher.ui.control.input.TextInputMode\nimport com.movtery.zalithlauncher.ui.control.mouse.SwitchableMouseLayout\nimport com.movtery.zalithlauncher.game.recorder.GameRecorder\nimport com.movtery.zalithlauncher.game.recorder.RecordingState\nimport com.movtery.zalithlauncher.ui.androidText\nimport com.movtery.zalithlauncher.ui.screens.game.elements.DraggableGameBall\nimport com.movtery.zalithlauncher.ui.screens.game.elements.ForceCloseOperation\nimport com.movtery.zalithlauncher.ui.screens.game.elements.GameMenuSubscreen\n"
+],
+[
+"        eventViewModel.sendEvent(EventViewModel.Event.Game.SwitchIme(mode))\n    }\n    val editorViewModel = rememberEditorViewModel(\"ControlEditor_Times=${viewModel.editorRefresh}\")\n    val cursorMode by ZLBridgeStates.cursorMode.collectAsStateWithLifecycle()\n    val isGrabbing = remember(cursorMode) {\n        cursorMode == CURSOR_DISABLED\n",
+"        eventViewModel.sendEvent(EventViewModel.Event.Game.SwitchIme(mode))\n    }\n    val editorViewModel = rememberEditorViewModel(\"ControlEditor_Times=${viewModel.editorRefresh}\")\n    val recordingState by GameRecorder.state.collectAsStateWithLifecycle()\n    val recordingElapsedMs by GameRecorder.elapsedMs.collectAsStateWithLifecycle()\n    val cursorMode by ZLBridgeStates.cursorMode.collectAsStateWithLifecycle()\n    val isGrabbing = remember(cursorMode) {\n        cursorMode == CURSOR_DISABLED\n"
+],
+[
+"            },\n            onShowToast = { text, duration ->\n                eventViewModel.sendToast(text, duration)\n            }\n        )\n\n",
+"            },\n            onShowToast = { text, duration ->\n                eventViewModel.sendToast(text, duration)\n            },\n            onStartRecording = {\n                viewModel.gameMenuState = MenuState.HIDE\n                if (recordingState == RecordingState.IDLE) {\n                    GameRecorder.start(context)\n                    eventViewModel.sendToast(\n                        androidText(R.string.recorder_started),\n                        android.widget.Toast.LENGTH_SHORT\n                    )\n                }\n            }\n        )\n\n"
+],
+[
+"                    alpha = GameUiSettings.menuBallOpacity.state / 100f,\n                    onClick = {\n                        viewModel.switchMenu()\n                    }\n                )\n            }\n",
+"                    alpha = GameUiSettings.menuBallOpacity.state / 100f,\n                    onClick = {\n                        viewModel.switchMenu()\n                    },\n                    recordingState = recordingState,\n                    elapsedMs = recordingElapsedMs,\n                    onPauseRecording = { GameRecorder.pause() },\n                    onResumeRecording = { GameRecorder.resume() },\n                    onStopRecording = {\n                        GameRecorder.stopAndSave(context)\n                        eventViewModel.sendToast(\n                            androidText(R.string.recorder_saved),\n                            android.widget.Toast.LENGTH_SHORT\n                        )\n                    }\n                )\n            }\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/game/elements/GameMenuSubscreen.kt": [
+[
+"    onSendKeycode: () -> Unit,\n    onReplacementControl: () -> Unit,\n    onEditLayout: () -> Unit,\n    onShowToast: (AndroidStringText, Int) -> Unit\n) {\n    DualMenuSubscreen(\n        state = state,\n",
+"    onSendKeycode: () -> Unit,\n    onReplacementControl: () -> Unit,\n    onEditLayout: () -> Unit,\n    onShowToast: (AndroidStringText, Int) -> Unit,\n    onStartRecording: () -> Unit = {}\n) {\n    DualMenuSubscreen(\n        state = state,\n"
+],
+[
+"                enableTerracotta = enableTerracotta,\n                onOpenTerracottaMenu = onOpenTerracottaMenu,\n                onRefreshWindowSize = onRefreshWindowSize,\n                onShowToast = onShowToast\n            )\n        }\n    )\n",
+"                enableTerracotta = enableTerracotta,\n                onOpenTerracottaMenu = onOpenTerracottaMenu,\n                onRefreshWindowSize = onRefreshWindowSize,\n                onShowToast = onShowToast,\n                onStartRecording = onStartRecording\n            )\n        }\n    )\n"
+],
+[
+"    onOpenTerracottaMenu: () -> Unit,\n    onRefreshWindowSize: () -> Unit,\n    onShowToast: (AndroidStringText, Int) -> Unit,\n    modifier: Modifier = Modifier,\n    color: Color = cardColor(false),\n    contentColor: Color = onCardColor(),\n",
+"    onOpenTerracottaMenu: () -> Unit,\n    onRefreshWindowSize: () -> Unit,\n    onShowToast: (AndroidStringText, Int) -> Unit,\n    onStartRecording: () -> Unit = {},\n    modifier: Modifier = Modifier,\n    color: Color = cardColor(false),\n    contentColor: Color = onCardColor(),\n"
+],
+[
+"                modifier = Modifier.fillMaxWidth(),\n                text = stringResource(R.string.game_menu_option_switch_log),\n                onClick = onSwitchLog,\n                color = color,\n                contentColor = contentColor,\n            )\n",
+"                modifier = Modifier.fillMaxWidth(),\n                text = stringResource(R.string.game_menu_option_switch_log),\n                onClick = onSwitchLog,\n                color = color,\n                contentColor = contentColor,\n            )\n        }\n        //录屏\n        item {\n            MenuTextButton(\n                modifier = Modifier.fillMaxWidth(),\n                text = stringResource(R.string.game_menu_option_screen_recorder),\n                onClick = onStartRecording,\n                color = color,\n                contentColor = contentColor,\n            )\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/game/elements/GameBall.kt": [
+[
+"import androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.layout.wrapContentSize\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.remember\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.focus.focusProperties\nimport androidx.compose.ui.geometry.Offset\nimport androidx.compose.ui.res.painterResource\nimport androidx.compose.ui.unit.dp\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.setting.enums.FpsDisplayMode\nimport com.movtery.zalithlauncher.ui.components.FloatingBall\nimport com.movtery.zalithlauncher.ui.screens.content.elements.MemoryPreview\n",
+"import androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.layout.wrapContentSize\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.remember\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.focus.focusProperties\nimport androidx.compose.ui.geometry.Offset\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.res.painterResource\nimport androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.unit.dp\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.game.recorder.RecordingState\nimport com.movtery.zalithlauncher.setting.enums.FpsDisplayMode\nimport com.movtery.zalithlauncher.ui.components.FloatingBall\nimport com.movtery.zalithlauncher.ui.screens.content.elements.MemoryPreview\n"
+],
+[
+"    showMemory: Boolean,\n    opened: Boolean,\n    alpha: Float = 1f,\n    onClick: () -> Unit = {}\n) {\n    FloatingBall(\n        modifier = Modifier.focusProperties {\n",
+"    showMemory: Boolean,\n    opened: Boolean,\n    alpha: Float = 1f,\n    onClick: () -> Unit = {},\n    recordingState: RecordingState = RecordingState.IDLE,\n    elapsedMs: Long = 0L,\n    onPauseRecording: () -> Unit = {},\n    onResumeRecording: () -> Unit = {},\n    onStopRecording: () -> Unit = {}\n) {\n    FloatingBall(\n        modifier = Modifier.focusProperties {\n"
+],
+[
+"            fpsMin = fpsMin,\n            showMemory = showMemory,\n            opened = opened,\n        )\n    }\n}\n\n",
+"            fpsMin = fpsMin,\n            showMemory = showMemory,\n            opened = opened,\n            isRecordingActive = recordingState == RecordingState.RECORDING ||\n                    recordingState == RecordingState.PAUSED,\n            isPaused = recordingState == RecordingState.PAUSED,\n            elapsedMs = elapsedMs,\n            onPauseRecording = onPauseRecording,\n            onResumeRecording = onResumeRecording,\n            onStopRecording = onStopRecording,\n        )\n    }\n}\n\n@Composable\nprivate fun RecordingControlContent(\n    isPaused: Boolean,\n    elapsedMs: Long,\n    onPause: () -> Unit,\n    onResume: () -> Unit,\n    onStop: () -> Unit\n) {\n    Row(\n        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),\n        verticalAlignment = Alignment.CenterVertically\n    ) {\n        Icon(\n            painter = painterResource(R.drawable.ic_fiber_manual_record),\n            contentDescription = null,\n            modifier = Modifier.size(12.dp),\n            tint = if (isPaused) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)\n                   else Color.Red\n        )\n        Spacer(Modifier.width(3.dp))\n        Text(\n            text = elapsedMs.formatElapsedTime(),\n            style = MaterialTheme.typography.labelSmall,\n        )\n        IconButton(\n            onClick = if (isPaused) onResume else onPause,\n            modifier = Modifier.size(28.dp)\n        ) {\n            Icon(\n                painter = painterResource(\n                    if (isPaused) R.drawable.ic_play_arrow_filled\n                    else R.drawable.ic_pause_filled\n                ),\n                contentDescription = stringResource(\n                    if (isPaused) R.string.recorder_resume else R.string.recorder_pause\n                ),\n                modifier = Modifier.size(18.dp)\n            )\n        }\n        IconButton(\n            onClick = onStop,\n            modifier = Modifier.size(28.dp)\n        ) {\n            Icon(\n                painter = painterResource(R.drawable.ic_stop_filled),\n                contentDescription = stringResource(R.string.recorder_stop_and_save),\n                modifier = Modifier.size(18.dp),\n                tint = MaterialTheme.colorScheme.error\n            )\n        }\n    }\n}\n\nprivate fun Long.formatElapsedTime(): String {\n    val totalSeconds = this / 1000L\n    val hours = totalSeconds / 3600\n    val minutes = (totalSeconds % 3600) / 60\n    val seconds = totalSeconds % 60\n    return if (hours > 0) {\n        \"%02d:%02d:%02d\".format(hours, minutes, seconds)\n    } else {\n        \"%02d:%02d\".format(minutes, seconds)\n    }\n}\n\n"
+],
+[
+"    fpsMin: () -> Int,\n    showMemory: Boolean,\n    opened: Boolean,\n) {\n    val fps = gameFps()\n    val history = fpsHistory()\n",
+"    fpsMin: () -> Int,\n    showMemory: Boolean,\n    opened: Boolean,\n    isRecordingActive: Boolean = false,\n    isPaused: Boolean = false,\n    elapsedMs: Long = 0L,\n    onPauseRecording: () -> Unit = {},\n    onResumeRecording: () -> Unit = {},\n    onStopRecording: () -> Unit = {},\n) {\n    val fps = gameFps()\n    val history = fpsHistory()\n"
+],
+[
+"                Spacer(Modifier.height(4.dp))\n            }\n        }\n    }\n}\n\n",
+"                Spacer(Modifier.height(4.dp))\n            }\n        }\n\n        //录屏控制\n        AnimatedVisibility(\n            visible = isRecordingActive,\n            enter = expandIn(expandFrom = Alignment.CenterStart) + fadeIn(),\n            exit = shrinkOut(shrinkTowards = Alignment.CenterStart) + fadeOut(),\n        ) {\n            RecordingControlContent(\n                isPaused = isPaused,\n                elapsedMs = elapsedMs,\n                onPause = onPauseRecording,\n                onResume = onResumeRecording,\n                onStop = onStopRecording,\n            )\n        }\n    }\n}\n\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/main/MainScreen.kt": [
+[
+"import com.movtery.zalithlauncher.ui.screens.content.FileSelectorScreen\nimport com.movtery.zalithlauncher.ui.screens.content.GameStatsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.PlayTimeStatsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LauncherScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LicenseScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LogViewScreen\n",
+"import com.movtery.zalithlauncher.ui.screens.content.FileSelectorScreen\nimport com.movtery.zalithlauncher.ui.screens.content.GameStatsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.PlayTimeStatsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.RecordingsScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LauncherScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LicenseScreen\nimport com.movtery.zalithlauncher.ui.screens.content.LogViewScreen\n"
+],
+[
+"                        screenKey = NormalNavKey.Multiplayer\n                    )\n                },\n                toStatsScreen = {\n                    screenBackStackModel.mainScreen.removeAndNavigateTo(\n                        removes = screenBackStackModel.clearBeforeNavKeys,\n",
+"                        screenKey = NormalNavKey.Multiplayer\n                    )\n                },\n                toRecordingsScreen = {\n                    screenBackStackModel.mainScreen.removeAndNavigateTo(\n                        removes = screenBackStackModel.clearBeforeNavKeys,\n                        screenKey = NormalNavKey.Recordings\n                    )\n                },\n                toStatsScreen = {\n                    screenBackStackModel.mainScreen.removeAndNavigateTo(\n                        removes = screenBackStackModel.clearBeforeNavKeys,\n"
+],
+[
+"    toSettingsScreen: () -> Unit,\n    toDownloadScreen: () -> Unit,\n    toMultiplayerScreen: () -> Unit,\n    toStatsScreen: () -> Unit,\n    openFileManager: () -> Unit,\n    changeExpandedState: () -> Unit,\n) {\n    val festivals = LocalFestivals.current\n\n    val inMultiplayerScreen = mainScreenKey is NormalNavKey.Multiplayer\n    val inDownloadScreen = mainScreenKey is NestedNavKey.Download\n    val inSettingsScreen = mainScreenKey is NestedNavKey.Settings\n\n",
+"    toSettingsScreen: () -> Unit,\n    toDownloadScreen: () -> Unit,\n    toMultiplayerScreen: () -> Unit,\n    toRecordingsScreen: () -> Unit,\n    toStatsScreen: () -> Unit,\n    openFileManager: () -> Unit,\n    changeExpandedState: () -> Unit,\n) {\n    val festivals = LocalFestivals.current\n\n    val inMultiplayerScreen = mainScreenKey is NormalNavKey.Multiplayer\n    val inRecordingsScreen = mainScreenKey is NormalNavKey.Recordings\n    val inDownloadScreen = mainScreenKey is NestedNavKey.Download\n    val inSettingsScreen = mainScreenKey is NestedNavKey.Settings\n\n"
+],
+[
+"                        contentDescription = null\n                    )\n                }\n\n                TopBarRailItem(\n                    selected = inMultiplayerScreen,\n",
+"                        contentDescription = null\n                    )\n                }\n\n                TopBarRailItem(\n                    selected = inRecordingsScreen,\n                    painter = painterResource(R.drawable.ic_videocam_outlined),\n                    text = stringResource(R.string.page_title_recordings),\n                    onClick = {\n                        if (!inRecordingsScreen) toRecordingsScreen()\n                    },\n                )\n\n                TopBarRailItem(\n                    selected = inMultiplayerScreen,\n"
+],
+[
+"                        backStackViewModel = screenBackStackModel,\n                    )\n                }\n            }\n        )\n    } else {\n",
+"                        backStackViewModel = screenBackStackModel,\n                    )\n                }\n                entry<NormalNavKey.Recordings> {\n                    RecordingsScreen(\n                        backStackViewModel = screenBackStackModel,\n                    )\n                }\n            }\n        )\n    } else {\n"
+]
+]
+}

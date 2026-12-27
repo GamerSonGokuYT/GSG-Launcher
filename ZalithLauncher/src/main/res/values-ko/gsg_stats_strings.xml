@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_game_stats">Game Statistics</string>
+    <string name="stats_no_data">No data yet</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_month">This Month</string>
+    <string name="stats_all_time">All Time</string>
+    <string name="stats_most_played">Most Played</string>
+    <string name="stats_play_time_title">Play Time Statistics</string>
+    <string name="rank_novice">Novice</string>
+    <string name="rank_player">Player</string>
+    <string name="rank_experienced">Experienced</string>
+    <string name="rank_veteran">Veteran</string>
+    <string name="rank_master">Master</string>
+    <string name="rank_legend">Legend</string>
+    <string name="play_time_format">Play Time: %s Hours</string>
+</resources>

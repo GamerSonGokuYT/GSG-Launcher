@@ -1,0 +1,146 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/game/elements/GameMenuSubscreen.kt": [
+[
+"import com.movtery.zalithlauncher.setting.ControlSettings\nimport com.movtery.zalithlauncher.setting.GameUiSettings\nimport com.movtery.zalithlauncher.setting.RendererSettings\nimport com.movtery.zalithlauncher.setting.enums.FpsDisplayMode\nimport com.movtery.zalithlauncher.setting.enums.GamepadInputMode\nimport com.movtery.zalithlauncher.setting.enums.GestureActionType\n",
+"import com.movtery.zalithlauncher.setting.ControlSettings\nimport com.movtery.zalithlauncher.setting.GameUiSettings\nimport com.movtery.zalithlauncher.setting.RendererSettings\nimport com.movtery.zalithlauncher.bridge.ZLBridge\nimport com.movtery.zalithlauncher.gsg.currentRefreshRateHz\nimport com.movtery.zalithlauncher.setting.enums.FpsDisplayMode\nimport com.movtery.zalithlauncher.setting.enums.GamepadInputMode\nimport com.movtery.zalithlauncher.setting.enums.GestureActionType\n"
+],
+[
+"                contentColor = contentColor,\n                enabled = GameUiSettings.showMenuBall.state\n            )\n        }\n        //帧率显示\n        item {\n",
+"                contentColor = contentColor,\n                enabled = GameUiSettings.showMenuBall.state\n            )\n        }\n        //帧率上限\n        item {\n            MenuSwitchButton(\n                modifier = Modifier.fillMaxWidth(),\n                text = stringResource(R.string.settings_renderer_fps_limit_title),\n                switch = RendererSettings.fpsLimitEnabled.state,\n                onSwitch = { checked ->\n                    RendererSettings.fpsLimitEnabled.save(checked)\n                    if (checked) {\n                        val hz = currentRefreshRateHz(context)\n                        RendererSettings.fpsLimit.save(hz)\n                        ZLBridge.fpsLimitSet(hz)\n                    } else {\n                        ZLBridge.fpsLimitSet(0)\n                    }\n                },\n                color = color,\n                contentColor = contentColor\n            )\n        }\n        if (RendererSettings.fpsLimitEnabled.state) {\n            item {\n                MenuSliderLayout(\n                    modifier = Modifier.fillMaxWidth(),\n                    title = stringResource(R.string.settings_renderer_fps_limit_title),\n                    value = RendererSettings.fpsLimit.state,\n                    valueRange = RendererSettings.fpsLimit.floatRange,\n                    onValueChange = { RendererSettings.fpsLimit.updateState(it) },\n                    onValueChangeFinished = {\n                        RendererSettings.fpsLimit.save(it)\n                        ZLBridge.fpsLimitSet(it)\n                    },\n                    suffix = \" FPS\",\n                    color = color,\n                    contentColor = contentColor\n                )\n            }\n        }\n        //帧率显示\n        item {\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/VersionsManageScreen.kt": [
+[
+"import androidx.compose.ui.graphics.graphicsLayer\nimport androidx.compose.ui.input.nestedscroll.nestedScroll\nimport androidx.compose.ui.layout.onSizeChanged\nimport androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.platform.LocalDensity\nimport androidx.compose.ui.res.painterResource\n",
+"import androidx.compose.ui.graphics.graphicsLayer\nimport androidx.compose.ui.input.nestedscroll.nestedScroll\nimport androidx.compose.ui.layout.onSizeChanged\nimport android.content.Context\nimport androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.platform.LocalDensity\nimport androidx.compose.ui.res.painterResource\n"
+],
+[
+"import androidx.lifecycle.viewmodel.compose.viewModel\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.game.path.GamePathManager\nimport com.movtery.zalithlauncher.game.version.installed.Version\nimport com.movtery.zalithlauncher.game.version.installed.VersionComparator\nimport com.movtery.zalithlauncher.game.version.installed.VersionType\n",
+"import androidx.lifecycle.viewmodel.compose.viewModel\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.game.path.GamePathManager\nimport com.movtery.zalithlauncher.game.version.installed.VersionMover\nimport com.movtery.zalithlauncher.ui.screens.content.elements.GameFolderOperation\nimport com.movtery.zalithlauncher.ui.screens.content.elements.GameFolderOperationDialog\nimport com.movtery.zalithlauncher.game.version.installed.Version\nimport com.movtery.zalithlauncher.game.version.installed.VersionComparator\nimport com.movtery.zalithlauncher.game.version.installed.VersionType\n"
+],
+[
+"        resortKey++\n    }\n\n    /** 清理游戏文件操作 */\n    var cleanupOperation by mutableStateOf<CleanupOperation>(CleanupOperation.None)\n\n",
+"        resortKey++\n    }\n\n    /** 游戏文件夹操作（移动版本） */\n    var gameFolderOperation by mutableStateOf<GameFolderOperation>(GameFolderOperation.None)\n\n    /** 版本移动器 */\n    var mover by mutableStateOf<VersionMover?>(null)\n\n    fun startMoveVersions(\n        context: Context,\n        versions: List<Version>,\n        targetPath: String,\n        onStart: () -> Unit = {},\n        onStop: () -> Unit = {},\n        onComplete: ((List<String>, List<Pair<String, String>>) -> Unit)? = null\n    ) {\n        mover = VersionMover(\n            context = context,\n            scope = viewModelScope,\n            versions = versions,\n            sourceGameHome = GamePathManager.currentPath.value,\n            targetGamePath = targetPath,\n            changeState = { gameFolderOperation = it }\n        ).also {\n            gameFolderOperation = GameFolderOperation.MoveVersionsProgress(it)\n            it.start(\n                onEnd = { moved, failed ->\n                    mover = null\n                    gameFolderOperation = GameFolderOperation.MoveVersionsResult(moved, failed)\n                    onComplete?.invoke(moved, failed)\n                    onStop()\n                },\n                onThrowable = {\n                    mover = null\n                    gameFolderOperation = GameFolderOperation.None\n                    onStop()\n                }\n            )\n        }\n        onStart()\n    }\n\n    fun cancelMove() {\n        mover?.cancel()\n        mover = null\n        gameFolderOperation = GameFolderOperation.None\n    }\n\n    /** 清理游戏文件操作 */\n    var cleanupOperation by mutableStateOf<CleanupOperation>(CleanupOperation.None)\n\n"
+],
+[
+"\n    override fun onCleared() {\n        cancelCleaner()\n        currentJob?.cancel()\n    }\n}\n",
+"\n    override fun onCleared() {\n        cancelCleaner()\n        cancelMove()\n        currentJob?.cancel()\n    }\n}\n"
+],
+[
+"        submitError = submitError\n    )\n\n    BaseScreen(\n        screenKey = NormalNavKey.VersionsManager,\n        currentKey = backScreenViewModel.mainScreen.currentKey\n",
+"        submitError = submitError\n    )\n\n    val moveContext = LocalContext.current\n    GameFolderOperationDialog(\n        operation = viewModel.gameFolderOperation,\n        changeState = { viewModel.gameFolderOperation = it },\n        versions = versions,\n        onStartMove = { selectedVersions, targetPath ->\n            viewModel.startMoveVersions(\n                context = moveContext,\n                versions = selectedVersions,\n                targetPath = targetPath,\n                onStart = { eventViewModel.sendKeepScreen(true) },\n                onStop = { eventViewModel.sendKeepScreen(false) }\n            )\n        }\n    )\n\n    BaseScreen(\n        screenKey = NormalNavKey.VersionsManager,\n        currentKey = backScreenViewModel.mainScreen.currentKey\n"
+],
+[
+"                    if (viewModel.cleanupOperation == CleanupOperation.None) {\n                        viewModel.cleanupOperation = CleanupOperation.Tip\n                    }\n                },\n                changePathOperation = {\n                    viewModel.gamePathOperation = it\n",
+"                    if (viewModel.cleanupOperation == CleanupOperation.None) {\n                        viewModel.cleanupOperation = CleanupOperation.Tip\n                    }\n                },\n                onMoveVersions = {\n                    viewModel.gameFolderOperation = GameFolderOperation.MoveVersionsSelect\n                },\n                changePathOperation = {\n                    viewModel.gamePathOperation = it\n"
+],
+[
+"    isRefreshing: Boolean,\n    swapToFileSelector: (path: String) -> Unit,\n    onCleanupGameFiles: () -> Unit,\n    changePathOperation: (GamePathOperation) -> Unit,\n    modifier: Modifier = Modifier\n) {\n",
+"    isRefreshing: Boolean,\n    swapToFileSelector: (path: String) -> Unit,\n    onCleanupGameFiles: () -> Unit,\n    onMoveVersions: () -> Unit,\n    changePathOperation: (GamePathOperation) -> Unit,\n    modifier: Modifier = Modifier\n) {\n"
+],
+[
+"            enabled = canHandlePermission\n        ) {\n            MarqueeText(text = stringResource(R.string.versions_manage_game_path_add_new))\n        }\n\n        ScalingActionButton(\n",
+"            enabled = canHandlePermission\n        ) {\n            MarqueeText(text = stringResource(R.string.versions_manage_game_path_add_new))\n        }\n\n        ScalingActionButton(\n            modifier = Modifier\n                .padding(start = 12.dp, top = 8.dp)\n                .fillMaxWidth(),\n            onClick = onMoveVersions\n        ) {\n            MarqueeText(text = stringResource(R.string.versions_manage_move_versions))\n        }\n\n        ScalingActionButton(\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/LauncherElements.kt": [
+[
+"import androidx.lifecycle.compose.collectAsStateWithLifecycle\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.gsg.GsgGlassMode\nimport com.movtery.zalithlauncher.gsg.LocalGsgStyle\nimport com.movtery.zalithlauncher.coroutine.TaskSystem\nimport com.movtery.zalithlauncher.game.account.Account\n",
+"import androidx.lifecycle.compose.collectAsStateWithLifecycle\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.gsg.GsgGlassMode\nimport com.movtery.zalithlauncher.gsg.GsgPerfState\nimport com.movtery.zalithlauncher.gsg.LocalGsgStyle\nimport com.movtery.zalithlauncher.coroutine.TaskSystem\nimport com.movtery.zalithlauncher.game.account.Account\n"
+],
+[
+"    val blur = LauncherSettings.backgroundBlur.state\n    val opacity = LauncherSettings.launcherBackgroundOpacity.state\n    val backgroundMode = LauncherSettings.backgroundBlurType.state == BackgroundBlur.Background\n    val contentKind = when {\n        !viewModel.isValid -> BackgroundContentKind.NONE\n        viewModel.isVideo && allowVideo -> BackgroundContentKind.VIDEO\n        viewModel.isImage && viewModel.isAnimatedImage -> BackgroundContentKind.ANIMATED_IMAGE\n        viewModel.isImage -> BackgroundContentKind.STATIC_IMAGE\n        else -> BackgroundContentKind.NONE\n    }\n    //GSG: Lite modda video/GIF arka planlarda kare başına cam yakalama (capture + blur) yapılmaz;\n    //kartlar renk katmanıyla çizilir. Bu, FPS ve pil tüketimi için en büyük kazanımdır.\n    val glassLite = LocalGsgStyle.current.glassMode == GsgGlassMode.LITE\n    val rawBlurDecision = resolveBackgroundBlur(contentKind, blur, opacity)\n    val blurDecision = if (glassLite && rawBlurDecision.captureFrames) {\n        rawBlurDecision.copy(captureFrames = false)\n",
+"    val blur = LauncherSettings.backgroundBlur.state\n    val opacity = LauncherSettings.launcherBackgroundOpacity.state\n    val backgroundMode = LauncherSettings.backgroundBlurType.state == BackgroundBlur.Background\n    //GSG: benchmark vb. sırasında animasyonlu arka plan (video/GIF) tamamen durdurulur\n    val animPaused = GsgPerfState.pauseAnimatedBackground\n    val contentKind = when {\n        !viewModel.isValid -> BackgroundContentKind.NONE\n        animPaused && (viewModel.isVideo || viewModel.isAnimatedImage) -> BackgroundContentKind.NONE\n        viewModel.isVideo && allowVideo -> BackgroundContentKind.VIDEO\n        viewModel.isImage && viewModel.isAnimatedImage -> BackgroundContentKind.ANIMATED_IMAGE\n        viewModel.isImage -> BackgroundContentKind.STATIC_IMAGE\n        else -> BackgroundContentKind.NONE\n    }\n    //GSG: Lite modda video/GIF arka planlarda kare başına cam yakalama (capture + blur) yapılmaz;\n    //kartlar renk katmanıyla çizilir. Bu, FPS ve pil tüketimi için en büyük kazanımdır.\n    //Canlı (kare başına) cam yalnızca Full modda VE \"Canlı cam\" ayarı açıksa çalışır; varsayılan kapalı.\n    val glassLite = LocalGsgStyle.current.glassMode != GsgGlassMode.FULL || !LauncherSettings.gsgLiveGlass.state\n    val rawBlurDecision = resolveBackgroundBlur(contentKind, blur, opacity)\n    val blurDecision = if (glassLite && rawBlurDecision.captureFrames) {\n        rawBlurDecision.copy(captureFrames = false)\n"
+],
+[
+"                }\n            )\n    ) {\n        if (viewModel.isValid) {\n            when {\n                viewModel.isVideo && allowVideo -> {\n                    VideoPlayer(\n",
+"                }\n            )\n    ) {\n        if (viewModel.isValid && !(animPaused && (viewModel.isVideo || viewModel.isAnimatedImage))) {\n            when {\n                viewModel.isVideo && allowVideo -> {\n                    VideoPlayer(\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/settings/RendererSettingsScreen.kt": [
+[
+"import androidx.compose.runtime.getValue\nimport androidx.compose.runtime.mutableStateOf\nimport androidx.compose.runtime.produceState\nimport androidx.compose.runtime.remember\nimport androidx.compose.runtime.setValue\nimport androidx.compose.ui.Alignment\n",
+"import androidx.compose.runtime.getValue\nimport androidx.compose.runtime.mutableStateOf\nimport androidx.compose.runtime.produceState\nimport androidx.compose.runtime.DisposableEffect\nimport androidx.compose.runtime.remember\nimport androidx.compose.runtime.setValue\nimport androidx.compose.ui.Alignment\n"
+],
+[
+"import androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.unit.dp\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.game.plugin.Plugin\nimport com.movtery.zalithlauncher.game.plugin.driver.Driver\nimport com.movtery.zalithlauncher.game.plugin.driver.DriverPluginManager\n",
+"import androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.unit.dp\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.gsg.GsgPerfState\nimport com.movtery.zalithlauncher.gsg.currentRefreshRateHz\nimport com.movtery.zalithlauncher.game.plugin.Plugin\nimport com.movtery.zalithlauncher.game.plugin.driver.Driver\nimport com.movtery.zalithlauncher.game.plugin.driver.DriverPluginManager\n"
+],
+[
+"                ) {\n                    var showBenchmark by remember { mutableStateOf(false) }\n                    if (showBenchmark) {\n                        Dialog(\n                            onDismissRequest = { showBenchmark = false },\n                            properties = DialogProperties(usePlatformDefaultWidth = false)\n",
+"                ) {\n                    var showBenchmark by remember { mutableStateOf(false) }\n                    if (showBenchmark) {\n                        //GSG: ölçüm boyunca animasyonlu duvar kağıdı durdurulur\n                        DisposableEffect(Unit) {\n                            GsgPerfState.pauseAnimatedBackground = true\n                            onDispose { GsgPerfState.pauseAnimatedBackground = false }\n                        }\n                        Dialog(\n                            onDismissRequest = { showBenchmark = false },\n                            properties = DialogProperties(usePlatformDefaultWidth = false)\n"
+],
+[
+"                        summary = stringResource(R.string.settings_renderer_vsync_in_zink_summary)\n                    )\n\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Bottom,\n",
+"                        summary = stringResource(R.string.settings_renderer_vsync_in_zink_summary)\n                    )\n\n                    val fpsCtx = LocalContext.current\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Middle,\n                        unit = RendererSettings.fpsLimitEnabled,\n                        title = stringResource(R.string.settings_renderer_fps_limit_title),\n                        summary = stringResource(R.string.settings_renderer_fps_limit_summary),\n                        onCheckedChange = { checked ->\n                            if (checked) RendererSettings.fpsLimit.save(currentRefreshRateHz(fpsCtx))\n                        }\n                    )\n\n                    if (RendererSettings.fpsLimitEnabled.state) {\n                        IntSliderSettingsCard(\n                            modifier = Modifier.fillMaxWidth(),\n                            position = CardPosition.Middle,\n                            unit = RendererSettings.fpsLimit,\n                            title = stringResource(R.string.settings_renderer_fps_limit_title),\n                            summary = stringResource(R.string.settings_renderer_fps_limit_summary),\n                            valueRange = RendererSettings.fpsLimit.floatRange,\n                            suffix = \" FPS\",\n                            fineTuningControl = true\n                        )\n                    }\n\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Bottom,\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/gsg/GsgAppearanceSection.kt": [
+[
+"import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.CardPosition\nimport com.movtery.zalithlauncher.ui.screens.content.settings.layouts.ListSettingsCard\nimport com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SettingsCard\nimport com.movtery.zalithlauncher.ui.theme.ColorThemeType\nimport com.movtery.zalithlauncher.viewmodel.BackgroundViewModel\nimport kotlinx.coroutines.Dispatchers\n",
+"import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.CardPosition\nimport com.movtery.zalithlauncher.ui.screens.content.settings.layouts.ListSettingsCard\nimport com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SettingsCard\nimport com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SwitchSettingsCard\nimport com.movtery.zalithlauncher.ui.theme.ColorThemeType\nimport com.movtery.zalithlauncher.viewmodel.BackgroundViewModel\nimport kotlinx.coroutines.Dispatchers\n"
+],
+[
+"        title = stringResource(R.string.gsg_glass_title),\n        summary = stringResource(R.string.gsg_glass_summary),\n        getItemText = { stringResource(glassNameRes(it)) }\n    )\n\n    // --- Kenarlık ---\n",
+"        title = stringResource(R.string.gsg_glass_title),\n        summary = stringResource(R.string.gsg_glass_summary),\n        getItemText = { stringResource(glassNameRes(it)) }\n    )\n\n    // --- Canlı cam (animasyonlu arka planda kare başına cam) ---\n    SwitchSettingsCard(\n        modifier = Modifier.fillMaxWidth(),\n        position = CardPosition.Middle,\n        unit = LauncherSettings.gsgLiveGlass,\n        title = stringResource(R.string.gsg_live_glass_title),\n        summary = stringResource(R.string.gsg_live_glass_summary)\n    )\n\n    // --- Kenarlık ---\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/setting/RendererSettings.kt": [
+[
+"    val vsyncInZink = boolSetting(\"vsyncInZink\", false)\n\n    /**\n     * 启用着色器日志输出\n     */\n    val dumpShaders = boolSetting(\"dumpShaders\", false)\n",
+"    val vsyncInZink = boolSetting(\"vsyncInZink\", false)\n\n    /**\n     * GSG: kare hızı sınırı (açık/kapalı)\n     */\n    val fpsLimitEnabled = boolSetting(\"fpsLimitEnabled\", false)\n\n    /**\n     * GSG: kare hızı sınırı değeri\n     */\n    val fpsLimit = intSetting(\"fpsLimit\", 60, 15..240)\n\n    /**\n     * 启用着色器日志输出\n     */\n    val dumpShaders = boolSetting(\"dumpShaders\", false)\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/setting/LauncherSettings.kt": [
+[
+"\n    /** GSG: Liquid Glass modu (AUTO / LITE / FULL) */\n    val gsgGlassMode = enumSetting(\"gsgGlassMode\", GsgGlassMode.AUTO)\n\n    /** GSG: AUTO modunun son kalıcı kararı (histerezis için). Boş: henüz karar yok */\n    val gsgAutoGlassDecision = stringSetting(\"gsgAutoGlassDecision\", \"\")\n",
+"\n    /** GSG: Liquid Glass modu (AUTO / LITE / FULL) */\n    val gsgGlassMode = enumSetting(\"gsgGlassMode\", GsgGlassMode.AUTO)\n\n    /** GSG: Canlı cam — animasyonlu (video/GIF) arka planda kartların cam efekti her karede yenilenir. Ağırdır; varsayılan kapalı. */\n    val gsgLiveGlass = boolSetting(\"gsgLiveGlass\", false)\n\n    /** GSG: AUTO modunun son kalıcı kararı (histerezis için). Boş: henüz karar yok */\n    val gsgAutoGlassDecision = stringSetting(\"gsgAutoGlassDecision\", \"\")\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/launch/handler/GameHandler.kt": [
+[
+"import com.movtery.zalithlauncher.game.version.installed.utils.isLowerVer\nimport com.movtery.zalithlauncher.setting.ControlSettings\nimport com.movtery.zalithlauncher.setting.GameUiSettings\nimport com.movtery.zalithlauncher.setting.enums.GamepadInputMode\nimport com.movtery.zalithlauncher.terracotta.Terracotta\nimport com.movtery.zalithlauncher.ui.control.gamepad.isGamepadKeyEvent\n",
+"import com.movtery.zalithlauncher.game.version.installed.utils.isLowerVer\nimport com.movtery.zalithlauncher.setting.ControlSettings\nimport com.movtery.zalithlauncher.setting.GameUiSettings\nimport com.movtery.zalithlauncher.setting.RendererSettings\nimport com.movtery.zalithlauncher.setting.enums.GamepadInputMode\nimport com.movtery.zalithlauncher.terracotta.Terracotta\nimport com.movtery.zalithlauncher.ui.control.gamepad.isGamepadKeyEvent\n"
+],
+[
+"        scope: CoroutineScope\n    ) {\n        ZLBridge.setupBridgeWindow(surface)\n\n        MCOptions.setup(activity, version)\n\n",
+"        scope: CoroutineScope\n    ) {\n        ZLBridge.setupBridgeWindow(surface)\n        ZLBridge.fpsLimitSet(if (RendererSettings.fpsLimitEnabled.getValue()) RendererSettings.fpsLimit.getValue() else 0)\n\n        MCOptions.setup(activity, version)\n\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/bridge/ZLBridge.java": [
+[
+"\n    //Launch\n    @Keep public static native void setLdLibraryPath(String ldLibraryPath);\n    @Keep public static native boolean dlopen(String libPath);\n\n    //Render\n",
+"\n    //Launch\n    @Keep public static native void setLdLibraryPath(String ldLibraryPath);\n    /** GSG: kare hızı sınırı (fps<=0: kapalı) */\n    @Keep public static native void fpsLimitSet(int fps);\n    @Keep public static native boolean dlopen(String libPath);\n\n    //Render\n"
+]
+],
+"ZalithLauncher/src/main/jni/utils.c": [
+[
+"#include \"logger/logger.h\"\n\n#include \"utils.h\"\n\ntypedef int (*Main_Function_t)(int, char**);\ntypedef void (*android_update_LD_LIBRARY_PATH_t)(char*);\n",
+"#include \"logger/logger.h\"\n\n#include \"utils.h\"\n#include <framegen/fps_limit.h>\n\ntypedef int (*Main_Function_t)(int, char**);\ntypedef void (*android_update_LD_LIBRARY_PATH_t)(char*);\n"
+],
+[
+"\treturn dstIntArray;\n}\n\n",
+"\treturn dstIntArray;\n}\n\nJNIEXPORT void JNICALL Java_com_movtery_zalithlauncher_bridge_ZLBridge_fpsLimitSet(JNIEnv *env, jclass clazz, jint fps) {\n\tfpslimit_set_limit((int)fps);\n}\n"
+]
+],
+"ZalithLauncher/src/main/jni/Android.mk": [
+[
+"    stdio_is.c \\\n    java_exec_hooks.c \\\n    lwjgl_dlopen_hook.c \\\n\nifeq ($(TARGET_ARCH_ABI),arm64-v8a)\nLOCAL_CFLAGS += -DCUSTOM_VKDRIVER_POSSIBLE\n",
+"    stdio_is.c \\\n    java_exec_hooks.c \\\n    lwjgl_dlopen_hook.c \\\n    framegen/fps_limit.c \\\n\nifeq ($(TARGET_ARCH_ABI),arm64-v8a)\nLOCAL_CFLAGS += -DCUSTOM_VKDRIVER_POSSIBLE\n"
+]
+],
+"ZalithLauncher/src/main/jni/ctxbridges/gl_bridge.c": [
+[
+"#include <unistd.h>\n#include \"gl_bridge.h\"\n#include \"egl_loader.h\"\n\n//\n// Created by maks on 17.09.2022.\n",
+"#include <unistd.h>\n#include \"gl_bridge.h\"\n#include \"egl_loader.h\"\n#include <framegen/fps_limit.h>\n\n//\n// Created by maks on 17.09.2022.\n"
+],
+[
+"        currentBundle->state = STATE_RENDERER_ALIVE;\n    }\n\n    if (currentBundle->surface != NULL)\n        if (!bridge_eglSwapBuffers(g_EglDisplay, currentBundle->surface) && eglGetError_p() == EGL_BAD_SURFACE)\n        {\n            bridge_eglMakeCurrent(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);\n",
+"        currentBundle->state = STATE_RENDERER_ALIVE;\n    }\n\n    if (currentBundle->surface != NULL) {\n        if (!bridge_eglSwapBuffers(g_EglDisplay, currentBundle->surface) && eglGetError_p() == EGL_BAD_SURFACE)\n        {\n            bridge_eglMakeCurrent(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);\n"
+],
+[
+"            }\n            __android_log_print(ANDROID_LOG_INFO, g_LogTag, \"The window has died, awaiting window change\");\n        }\n\n}\n\nvoid gl_setup_window() {\n",
+"            }\n            __android_log_print(ANDROID_LOG_INFO, g_LogTag, \"The window has died, awaiting window change\");\n        }\n        //GSG: kare hızı sınırı (0 = kapalı)\n        fpslimit_throttle();\n    }\n}\n\nvoid gl_setup_window() {\n"
+]
+]
+}

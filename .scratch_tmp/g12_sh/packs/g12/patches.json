@@ -1,0 +1,222 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/filemanager/ui/FmTrashScreen.kt": [
+[
+"import androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.Checkbox\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/filemanager/ui/FmEditorScreen.kt": [
+[
+"import androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.foundation.text.KeyboardOptions\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.FloatingActionButtonMenu\n",
+"import androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.foundation.text.KeyboardOptions\nimport androidx.compose.material3.Checkbox\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.FloatingActionButtonMenu\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/filemanager/ui/components/FmEntryItem.kt": [
+[
+"import androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\n",
+"import androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.padding\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/filemanager/ui/components/FmAppBar.kt": [
+[
+"import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.width\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.width\nimport androidx.compose.material3.Checkbox\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/components/AppDialog.kt": [
+[
+"package com.movtery.zalithlauncher.ui.components\n\nimport androidx.activity.compose.LocalActivity\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.AlertDialogDefaults\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.DisposableEffect\n",
+"package com.movtery.zalithlauncher.ui.components\n\nimport androidx.activity.compose.LocalActivity\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.material3.AlertDialogDefaults\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.DisposableEffect\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/activities/MainActivity.kt": [
+[
+"                ObserveFullScreenSetting(LauncherSettings.launcherFullScreen.state)\n\n                val guides = rememberAppGuides(eventViewModel)\n                GuideHost(\n                    guides.mainScreen,\n                    nextTip = { NextTipLabel(it) }\n",
+"                ObserveFullScreenSetting(LauncherSettings.launcherFullScreen.state)\n\n                val guides = rememberAppGuides(eventViewModel)\n                com.movtery.zalithlauncher.gsg.GsgTouchEffectLayer {\n                GuideHost(\n                    guides.mainScreen,\n                    nextTip = { NextTipLabel(it) }\n"
+],
+[
+"                            }\n                        )\n                    }\n                }\n\n                //显示赞助支持的小弹窗\n",
+"                            }\n                        )\n                    }\n                }\n                }\n\n                //显示赞助支持的小弹窗\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/activities/VMActivity.kt": [
+[
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.material3.Checkbox\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/RecordingsScreen.kt": [
+[
+"import androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.lazy.LazyColumn\nimport androidx.compose.foundation.lazy.items\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.lazy.LazyColumn\nimport androidx.compose.foundation.lazy.items\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/LauncherScreen.kt": [
+[
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.layout.width\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.layout.width\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/GameFolderOperations.kt": [
+[
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.HorizontalDivider\nimport androidx.compose.material3.MaterialTheme\n",
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.HorizontalDivider\nimport androidx.compose.material3.MaterialTheme\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/VersionsManageElements.kt": [
+[
+"import androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.material3.Button\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/AccountElements.kt": [
+[
+"import androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.CircularProgressIndicator\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.Icon\n",
+"import androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.CircularProgressIndicator\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.Icon\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/CommonElements.kt": [
+[
+"import androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.Button\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/HomeGrid.kt": [
+[
+"import com.movtery.cardgrid.ui.CardGridAutoScroll\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.setting.LauncherSettings\nimport com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardSettingsHost\n",
+"import com.movtery.cardgrid.ui.CardGridAutoScroll\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.setting.LauncherSettings\nimport com.movtery.zalithlauncher.gsg.gsgGlassRim\nimport com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager\nimport com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardSettingsHost\n"
+],
+[
+"                        blur = LauncherSettings.backgroundBlur.state,\n                        color = cardColor(),\n                        enabled = true\n                    )\n                },\n            )\n        }\n",
+"                        blur = LauncherSettings.backgroundBlur.state,\n                        color = cardColor(),\n                        enabled = true\n                    ).gsgGlassRim(MaterialTheme.shapes.extraLarge)\n                },\n            )\n        }\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/WidgetsMisc.kt": [
+[
+"import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\n",
+"import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/WidgetAppearance.kt": [
+[
+"import androidx.compose.foundation.layout.FlowRow\nimport androidx.compose.foundation.layout.fillMaxSize\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.foundation.layout.ExperimentalLayoutApi\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.FilterChip\n",
+"import androidx.compose.foundation.layout.FlowRow\nimport androidx.compose.foundation.layout.fillMaxSize\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.foundation.layout.ExperimentalLayoutApi\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.FilterChip\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/WidgetsCustom.kt": [
+[
+"import androidx.compose.foundation.rememberScrollState\nimport androidx.compose.ui.draw.drawBehind\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.FilterChip\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\n",
+"import androidx.compose.foundation.rememberScrollState\nimport androidx.compose.ui.draw.drawBehind\nimport androidx.compose.foundation.verticalScroll\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.material3.FilterChip\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/HomeWidgetDialogs.kt": [
+[
+"import androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\n",
+"import androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/ResourcePackManageScreen.kt": [
+[
+"import androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\n",
+"import androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/SavesManagerScreen.kt": [
+[
+"import androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\nimport androidx.compose.material3.Icon\n",
+"import androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\nimport androidx.compose.material3.Icon\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/ModsManagerScreen.kt": [
+[
+"import androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.CircularProgressIndicator\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\n",
+"import androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.CircularProgressIndicator\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/ServerListScreen.kt": [
+[
+"import androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\nimport androidx.compose.material3.FilledTonalButton\n",
+"import androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material3.Button\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\nimport androidx.compose.material3.FilledTonalButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/ShadersManagerScreen.kt": [
+[
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\nimport androidx.compose.material3.Icon\n",
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.foundation.rememberScrollState\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.ExperimentalMaterial3ExpressiveApi\nimport androidx.compose.material3.Icon\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/GsgModTools.kt": [
+[
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.material3.AlertDialog\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.HorizontalDivider\nimport androidx.compose.material3.MaterialTheme\n",
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport com.movtery.zalithlauncher.gsg.GsgAlertDialog as AlertDialog\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.HorizontalDivider\nimport androidx.compose.material3.MaterialTheme\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/layouts/VersionSettingsLayout.kt": [
+[
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.material3.Checkbox\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.material3.Checkbox\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/main/ErrorScreen.kt": [
+[
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.safeContent\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n",
+"import androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.safeContent\nimport androidx.compose.foundation.rememberScrollState\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/main/control_editor/style_cabinet/StyleCabinetDialog.kt": [
+[
+"import androidx.compose.foundation.lazy.grid.GridCells\nimport androidx.compose.foundation.lazy.grid.LazyVerticalGrid\nimport androidx.compose.foundation.lazy.grid.items\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\n",
+"import androidx.compose.foundation.lazy.grid.GridCells\nimport androidx.compose.foundation.lazy.grid.LazyVerticalGrid\nimport androidx.compose.foundation.lazy.grid.items\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.MaterialTheme\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/main/control_editor/edit_style/StyleListDialog.kt": [
+[
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.Icon\n",
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.material3.Button\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.Icon\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/main/control_editor/edit_joystick/JoystickStyleListDialog.kt": [
+[
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.Icon\n",
+"import androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.lazy.rememberLazyListState\nimport androidx.compose.material3.Button\nimport com.movtery.zalithlauncher.gsg.GsgDropdownMenu as DropdownMenu\nimport androidx.compose.material3.DropdownMenuItem\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.Icon\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/gsg/GsgAppearanceSection.kt": [
+[
+"import androidx.activity.compose.rememberLauncherForActivityResult\nimport androidx.activity.result.contract.ActivityResultContracts\nimport androidx.compose.foundation.background\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\n",
+"import androidx.activity.compose.rememberLauncherForActivityResult\nimport androidx.activity.result.contract.ActivityResultContracts\nimport androidx.compose.foundation.background\nimport androidx.compose.foundation.border\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\n"
+],
+[
+"import androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.shape.CircleShape\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.OutlinedTextField\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\n",
+"import androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.shape.CircleShape\nimport androidx.compose.material3.FilledTonalButton\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\n"
+],
+[
+"import kotlinx.coroutines.launch\nimport kotlinx.coroutines.withContext\n\nprivate fun borderNameRes(style: GsgBorderStyle): Int = when (style) {\n    GsgBorderStyle.MINIMAL -> R.string.gsg_border_minimal\n    GsgBorderStyle.METALLIC_SILVER -> R.string.gsg_border_metallic_silver\n",
+"import kotlinx.coroutines.launch\nimport kotlinx.coroutines.withContext\n\n/** Vurgu tonu paleti (ARGB). */\nprivate val GSG_ACCENTS = listOf(\n    0xFFE53935L, 0xFFFF5252L, 0xFFFF7043L, 0xFFFFA000L, 0xFFFFD600L, 0xFFC0CA33L,\n    0xFF43A047L, 0xFF00C853L, 0xFF00ACC1L, 0xFF29B6F6L, 0xFF1E88E5L, 0xFF3D5AFEL,\n    0xFF7E57C2L, 0xFFAB47BCL, 0xFFEC407AL, 0xFFF06292L, 0xFF8D6E63L, 0xFF90A4AEL\n)\n\nprivate fun borderNameRes(style: GsgBorderStyle): Int = when (style) {\n    GsgBorderStyle.MINIMAL -> R.string.gsg_border_minimal\n    GsgBorderStyle.METALLIC_SILVER -> R.string.gsg_border_metallic_silver\n"
+],
+[
+" * GSG görünüm ayarları: tema, Liquid Glass modu, kenarlık, paketli arka planlar, tema yönetimi.\n * SettingsCardColumn içinde çağrılır.\n */\n@Composable\nfun ColumnScope.GsgAppearanceCards(\n    backgroundViewModel: BackgroundViewModel?,\n",
+" * GSG görünüm ayarları: tema, Liquid Glass modu, kenarlık, paketli arka planlar, tema yönetimi.\n * SettingsCardColumn içinde çağrılır.\n */\n@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)\n@Composable\nfun ColumnScope.GsgAppearanceCards(\n    backgroundViewModel: BackgroundViewModel?,\n"
+],
+[
+"        title = stringResource(R.string.gsg_live_glass_title),\n        summary = stringResource(R.string.gsg_live_glass_summary)\n    )\n\n    // --- Kenarlık ---\n    val followTheme = stringResource(R.string.gsg_border_follow_theme)\n",
+"        title = stringResource(R.string.gsg_live_glass_title),\n        summary = stringResource(R.string.gsg_live_glass_summary)\n    )\n\n    // --- Dokunma efekti (cam mercek + kıvılcım) ---\n    SwitchSettingsCard(\n        modifier = Modifier.fillMaxWidth(),\n        position = CardPosition.Middle,\n        unit = LauncherSettings.gsgTouchEffect,\n        title = stringResource(R.string.gsg_touch_effect_title),\n        summary = stringResource(R.string.gsg_touch_effect_summary)\n    )\n\n    // --- Vurgu tonu ---\n    SettingsCard(\n        modifier = Modifier.fillMaxWidth(),\n        position = CardPosition.Middle\n    ) {\n        Column(\n            modifier = Modifier.fillMaxWidth().padding(16.dp),\n            verticalArrangement = Arrangement.spacedBy(10.dp)\n        ) {\n            TitleAndSummary(\n                title = stringResource(R.string.gsg_accent_title),\n                summary = stringResource(R.string.gsg_accent_summary)\n            )\n            val accentNow = LauncherSettings.gsgAccentOverride.state\n            androidx.compose.foundation.layout.FlowRow(\n                horizontalArrangement = Arrangement.spacedBy(10.dp),\n                verticalArrangement = Arrangement.spacedBy(10.dp)\n            ) {\n                // 0 = temanın kendi rengi\n                androidx.compose.material3.FilterChip(\n                    selected = accentNow == 0L,\n                    onClick = { LauncherSettings.gsgAccentOverride.save(0L) },\n                    label = { Text(stringResource(R.string.gsg_accent_theme_default)) }\n                )\n                GSG_ACCENTS.forEach { argb ->\n                    Box(\n                        modifier = Modifier\n                            .size(34.dp)\n                            .clip(CircleShape)\n                            .background(Color(argb))\n                            .then(\n                                if (accentNow == argb) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape)\n                                else Modifier\n                            )\n                            .clickable { LauncherSettings.gsgAccentOverride.save(argb) }\n                    )\n                }\n            }\n        }\n    }\n\n    // --- Kenarlık ---\n    val followTheme = stringResource(R.string.gsg_border_follow_theme)\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/gsg/GsgStyle.kt": [
+[
+"fun rememberGsgTheme(): GsgTheme {\n    val id = LauncherSettings.gsgThemeId.state\n    val raw = LauncherSettings.gsgUserThemes.state\n    return remember(id, raw) { GsgThemes.byId(id, GsgUserThemes.parse(raw)) }\n}\n\n/** Tema + cam modu + kenarlık stilini tek yerde hesaplar. ZalithLauncherTheme içinde sağlanır. */\n",
+"fun rememberGsgTheme(): GsgTheme {\n    val id = LauncherSettings.gsgThemeId.state\n    val raw = LauncherSettings.gsgUserThemes.state\n    val accentOverride = LauncherSettings.gsgAccentOverride.state\n    return remember(id, raw, accentOverride) {\n        val base = GsgThemes.byId(id, GsgUserThemes.parse(raw))\n        if (accentOverride == 0L) base\n        else base.copy(seed = accentOverride, accent = accentOverride, accent2 = shiftHue(accentOverride, 40f))\n    }\n}\n\n/** Tema + cam modu + kenarlık stilini tek yerde hesaplar. ZalithLauncherTheme içinde sağlanır. */\n"
+],
+[
+"        }\n    }\n}\n",
+"        }\n    }\n}\n\n/** Rengin tonunu [degrees] derece kaydırır (ikincil vurgu için). */\nprivate fun shiftHue(argb: Long, degrees: Float): Long {\n    val hsv = FloatArray(3)\n    android.graphics.Color.colorToHSV(argb.toInt(), hsv)\n    hsv[0] = (hsv[0] + degrees) % 360f\n    return android.graphics.Color.HSVToColor(hsv).toLong() and 0xFFFFFFFFL\n}\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/setting/LauncherSettings.kt": [
+[
+"\n    /** GSG: Canlı cam — animasyonlu (video/GIF) arka planda kartların cam efekti her karede yenilenir. Ağırdır; varsayılan kapalı. */\n    val gsgLiveGlass = boolSetting(\"gsgLiveGlass\", false)\n\n    /** GSG: AUTO modunun son kalıcı kararı (histerezis için). Boş: henüz karar yok */\n    val gsgAutoGlassDecision = stringSetting(\"gsgAutoGlassDecision\", \"\")\n",
+"\n    /** GSG: Canlı cam — animasyonlu (video/GIF) arka planda kartların cam efekti her karede yenilenir. Ağırdır; varsayılan kapalı. */\n    val gsgLiveGlass = boolSetting(\"gsgLiveGlass\", false)\n\n    /** GSG: dokunma efekti (cam mercek + kıvılcım) */\n    val gsgTouchEffect = boolSetting(\"gsgTouchEffect\", true)\n\n    /** GSG: vurgu rengi geçersiz kılma (ARGB, 0 = temanın kendi rengi) */\n    val gsgAccentOverride = longSetting(\"gsgAccentOverride\", 0L)\n\n    /** GSG: AUTO modunun son kalıcı kararı (histerezis için). Boş: henüz karar yok */\n    val gsgAutoGlassDecision = stringSetting(\"gsgAutoGlassDecision\", \"\")\n"
+]
+]
+}

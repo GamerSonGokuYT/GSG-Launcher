@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_analysis_main_crash">Main Crash (%d)</string>
+    <string name="crash_analysis_found_errors">Found Errors (%d)</string>
+</resources>

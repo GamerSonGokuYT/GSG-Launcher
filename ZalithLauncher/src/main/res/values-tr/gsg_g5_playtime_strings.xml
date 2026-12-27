@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play_time_last_played">Son oynama: %s</string>
+    <string name="play_time_total">Oynama süresi: %s</string>
+    <string name="play_time_hours_minutes">%1$ds %2$ddk</string>
+    <string name="play_time_minutes">%ddk</string>
+</resources>

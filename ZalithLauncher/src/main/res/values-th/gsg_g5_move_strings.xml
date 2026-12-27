@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="versions_manage_move_versions">Move Versions</string>
+    <string name="versions_manage_move_versions_select_versions">Select versions to move</string>
+    <string name="versions_manage_move_versions_select_target">Select target game folder</string>
+    <string name="versions_manage_move_versions_summary">Review move</string>
+    <string name="versions_manage_move_versions_progress">Moving versions…</string>
+    <string name="versions_manage_move_versions_no_versions">No versions found (all of the versions may not have version isolation)</string>
+    <string name="versions_manage_move_versions_version_count">%1$d version(s) selected</string>
+    <string name="versions_manage_move_versions_next">Next</string>
+    <string name="versions_manage_move_versions_finish">Finish</string>
+    <string name="versions_manage_move_versions_from">From</string>
+    <string name="versions_manage_move_versions_to">To</string>
+    <string name="versions_manage_move_versions_moving">Moving %1$s…</string>
+    <string name="versions_manage_move_versions_done">Move complete</string>
+    <string name="versions_manage_move_versions_failed">Move failed</string>
+    <string name="generic_default">Default</string>
+</resources>

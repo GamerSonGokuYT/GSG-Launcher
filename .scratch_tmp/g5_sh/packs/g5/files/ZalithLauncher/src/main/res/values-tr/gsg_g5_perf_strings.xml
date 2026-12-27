@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_live_glass_title">Animasyonlu arka planda canlı cam</string>
+    <string name="gsg_live_glass_summary">Video/GIF arka planda cam efektini her karede yeniler (yalnızca Full modda). Daha güzel görünür ama ağırdır; zayıf cihazlarda FPS düşürür veya donmaya yol açabilir. Kapalı önerilir.</string>
+</resources>

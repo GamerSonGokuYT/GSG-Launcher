@@ -1,0 +1,28 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/account/AccountUtils.kt": [
+[
+"}\n\nfun Account.isSkinChangeAllowed(): Boolean {\n    return isMicrosoftAccount() || isLocalAccount()\n}\n\nfun Account.accountTypePriority(): Int {\n",
+"}\n\nfun Account.isSkinChangeAllowed(): Boolean {\n    return isMicrosoftAccount() || isLocalAccount() || isElyByAccount()\n}\n\nfun Account.accountTypePriority(): Int {\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/launch/LaunchArgs.kt": [
+[
+"import com.movtery.zalithlauncher.game.account.Account\nimport com.movtery.zalithlauncher.game.account.getPassportServerId\nimport com.movtery.zalithlauncher.game.account.isAuthServerAccount\nimport com.movtery.zalithlauncher.game.account.isLocalAccount\nimport com.movtery.zalithlauncher.game.account.offline.OfflineYggdrasilServer\nimport com.movtery.zalithlauncher.game.multirt.Runtime\n",
+"import com.movtery.zalithlauncher.game.account.Account\nimport com.movtery.zalithlauncher.game.account.getPassportServerId\nimport com.movtery.zalithlauncher.game.account.isAuthServerAccount\nimport com.movtery.zalithlauncher.game.account.isElyByAccount\nimport com.movtery.zalithlauncher.game.account.isLocalAccount\nimport com.movtery.zalithlauncher.game.account.offline.OfflineYggdrasilServer\nimport com.movtery.zalithlauncher.game.multirt.Runtime\n"
+],
+[
+"                    //本次启动将被忽略，为避免浪费性能，关停服务器\n                    offlineServer.stop()\n                }\n            }\n        } else if (account.isAuthServerAccount()) {\n            val baseUrl = account.otherBaseUrl!!\n",
+"                    //本次启动将被忽略，为避免浪费性能，关停服务器\n                    offlineServer.stop()\n                }\n            }\n        } else if (account.isElyByAccount() && account.hasSkinFile) {\n            //Ely.by 账号设置了自定义皮肤：使用离线 yggdrasil 服务器提供皮肤\n            offlineServer.start()\n            offlineServer.addCharacter(account)\n            offlineServer.getPort()?.let { port ->\n                val msg = \"Using offline Yggdrasil server with Ely.by skin on port $port\"\n                LoggerBridge.append(msg)\n                Logger.info(TAG, msg)\n                argsList.add(\"-javaagent:${LibPath.AUTHLIB_INJECTOR.absolutePath}=http://localhost:$port\")\n                argsList.add(\"-Dauthlibinjector.side=client\")\n            } ?: run {\n                val msg = \"Failed to start offline Yggdrasil server!\"\n                LoggerBridge.append(msg)\n                Logger.warning(TAG, msg)\n                offlineServer.stop()\n            }\n        } else if (account.isAuthServerAccount()) {\n            val baseUrl = account.otherBaseUrl!!\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/viewmodel/AccountManageViewModel.kt": [
+[
+"import com.movtery.zalithlauncher.game.account.addOtherServer\nimport com.movtery.zalithlauncher.game.account.auth_server.AuthServerHelper\nimport com.movtery.zalithlauncher.game.account.auth_server.data.AuthServer\nimport com.movtery.zalithlauncher.game.account.isLocalAccount\nimport com.movtery.zalithlauncher.game.account.isMicrosoftAccount\nimport com.movtery.zalithlauncher.game.account.isReloginRequired\n",
+"import com.movtery.zalithlauncher.game.account.addOtherServer\nimport com.movtery.zalithlauncher.game.account.auth_server.AuthServerHelper\nimport com.movtery.zalithlauncher.game.account.auth_server.data.AuthServer\nimport com.movtery.zalithlauncher.game.account.isElyByAccount\nimport com.movtery.zalithlauncher.game.account.isLocalAccount\nimport com.movtery.zalithlauncher.game.account.isMicrosoftAccount\nimport com.movtery.zalithlauncher.game.account.isReloginRequired\n"
+],
+[
+"        when {\n            account.isLocalAccount() -> saveLocalSkin(account, file, model)\n            account.isMicrosoftAccount() -> importSkinFile(account, file, model)\n        }\n    }\n\n",
+"        when {\n            account.isLocalAccount() -> saveLocalSkin(account, file, model)\n            account.isMicrosoftAccount() -> importSkinFile(account, file, model)\n            account.isElyByAccount() -> saveLocalSkin(account, file, model)\n        }\n    }\n\n"
+]
+]
+}

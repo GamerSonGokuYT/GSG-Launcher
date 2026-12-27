@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_game_stats">Thống kê trò chơi</string>
+    <string name="stats_no_data">Chưa có dữ liệu</string>
+    <string name="stats_today">Hôm nay</string>
+    <string name="stats_month">Tháng này</string>
+    <string name="stats_all_time">Mọi thời điểm</string>
+    <string name="stats_most_played">Chơi nhiều nhất</string>
+    <string name="stats_play_time_title">Thống kê thời gian chơi</string>
+    <string name="rank_novice">Người mới</string>
+    <string name="rank_player">Người chơi</string>
+    <string name="rank_experienced">Có kinh nghiệm</string>
+    <string name="rank_veteran">Cựu chiến binh</string>
+    <string name="rank_master">Bậc thầy</string>
+    <string name="rank_legend">Huyền thoại</string>
+    <string name="play_time_format">Thời gian chơi: %s Giờ</string>
+</resources>

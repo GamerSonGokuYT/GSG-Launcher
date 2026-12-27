@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="benchmark_title">GPU 性能测试</string>
+    <string name="benchmark_run">运行测试</string>
+    <string name="benchmark_running">测试中… 剩余 %d 秒</string>
+    <string name="benchmark_result_avg">平均 FPS</string>
+    <string name="benchmark_result_min">最低 FPS</string>
+    <string name="benchmark_result_p99">99% 分位 FPS</string>
+    <string name="benchmark_result_stability">稳定性</string>
+    <string name="benchmark_result_score">分数</string>
+    <string name="benchmark_note">测试原始 GPU 绘制调用吞吐量（500 个四边形 × 15 秒）。分数越高表示渲染器性能余量越好。</string>
+    <string name="benchmark_select_renderers">选择要比较的渲染器</string>
+    <string name="benchmark_select_all">全选</string>
+    <string name="benchmark_deselect_all">取消全选</string>
+    <string name="benchmark_select_minimum">请至少选择 1 个渲染器</string>
+    <string name="benchmark_start">开始测试</string>
+    <string name="benchmark_running_renderer">正在测试：%s</string>
+    <string name="benchmark_progress_of">%1$d / %2$d</string>
+    <string name="benchmark_comparison_title">比较结果</string>
+    <string name="benchmark_score_label">分数：%d</string>
+    <string name="benchmark_col_renderer">渲染器</string>
+    <string name="benchmark_col_avg">平均</string>
+    <string name="benchmark_col_min">最低</string>
+    <string name="benchmark_col_p99">P99</string>
+    <string name="benchmark_col_stab">稳定性%%</string>
+    <string name="benchmark_run_again">重新测试</string>
+</resources>

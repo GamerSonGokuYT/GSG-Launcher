@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_touch_effect_title">Dokunma cam merceği ve kıvılcım</string>
+    <string name="gsg_touch_effect_summary">Parmağını basılı tutunca cam mercek takip eder ve kıvılcımlar saçılır. Pil tasarrufunda durur.</string>
+    <string name="gsg_accent_title">Vurgu tonu</string>
+    <string name="gsg_accent_summary">Seçili temanın vurgu renklerini değiştirir.</string>
+    <string name="gsg_accent_theme_default">Tema varsayılanı</string>
+</resources>

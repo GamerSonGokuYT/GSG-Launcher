@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_menu_option_screen_recorder">Ekran kaydı</string>
+    <string name="recorder_stop_and_save">Durdur ve kaydet</string>
+    <string name="recorder_pause">Duraklat</string>
+    <string name="recorder_resume">Devam et</string>
+    <string name="recorder_started">Kayıt başladı</string>
+    <string name="recorder_saved">Kayıt kaydedildi</string>
+    <string name="recorder_error">Kayıt hatası</string>
+    <string name="page_title_recordings">Kayıtlar</string>
+    <string name="recordings_empty">Henüz kayıt yok</string>
+    <string name="recordings_play">Oynat</string>
+    <string name="recordings_share">Paylaş</string>
+    <string name="recordings_rename">Yeniden adlandır</string>
+    <string name="recordings_rename_hint">Yeni ad</string>
+    <string name="recordings_reveal">Klasörde göster</string>
+    <string name="recordings_delete_title">Kaydı sil</string>
+    <string name="recordings_delete_message">\"%s\" silinsin mi?</string>
+</resources>

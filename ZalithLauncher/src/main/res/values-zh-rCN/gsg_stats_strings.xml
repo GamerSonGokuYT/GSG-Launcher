@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_game_stats">游戏统计</string>
+    <string name="stats_no_data">暂无数据</string>
+    <string name="stats_today">今天</string>
+    <string name="stats_month">本月</string>
+    <string name="stats_all_time">全部</string>
+    <string name="stats_most_played">游玩最多</string>
+    <string name="stats_play_time_title">游玩时间统计</string>
+    <string name="rank_novice">新手</string>
+    <string name="rank_player">玩家</string>
+    <string name="rank_experienced">老手</string>
+    <string name="rank_veteran">资深</string>
+    <string name="rank_master">大师</string>
+    <string name="rank_legend">传奇</string>
+    <string name="play_time_format">游戏时间：%s 小时</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="versions_manage_move_versions">移动版本</string>
+    <string name="versions_manage_move_versions_select_versions">选择要移动的版本</string>
+    <string name="versions_manage_move_versions_select_target">选择目标游戏文件夹</string>
+    <string name="versions_manage_move_versions_summary">查看移动</string>
+    <string name="versions_manage_move_versions_progress">正在移动版本…</string>
+    <string name="versions_manage_move_versions_no_versions">未找到版本（可能所有版本都没有启用版本隔离）</string>
+    <string name="versions_manage_move_versions_version_count">已选择 %1$d 个版本</string>
+    <string name="versions_manage_move_versions_next">下一步</string>
+    <string name="versions_manage_move_versions_finish">完成</string>
+    <string name="versions_manage_move_versions_from">从</string>
+    <string name="versions_manage_move_versions_to">到</string>
+    <string name="versions_manage_move_versions_moving">正在移动 %1$s…</string>
+    <string name="versions_manage_move_versions_done">移动完成</string>
+    <string name="versions_manage_move_versions_failed">移动失败</string>
+    <string name="generic_default">默认</string>
+</resources>

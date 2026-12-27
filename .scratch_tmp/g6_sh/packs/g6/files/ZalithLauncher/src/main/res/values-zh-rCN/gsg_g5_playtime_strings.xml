@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play_time_last_played">上次游玩：%s</string>
+    <string name="play_time_total">游玩时间：%s</string>
+    <string name="play_time_hours_minutes">%1$d小时 %2$d分钟</string>
+    <string name="play_time_minutes">%d分钟</string>
+</resources>

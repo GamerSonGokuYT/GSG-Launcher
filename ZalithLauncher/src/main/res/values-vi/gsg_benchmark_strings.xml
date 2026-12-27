@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="benchmark_title">Benchmark GPU</string>
+    <string name="benchmark_run">Chạy Benchmark</string>
+    <string name="benchmark_running">Đang chạy Benchmark… còn %ds</string>
+    <string name="benchmark_result_avg">FPS trung bình</string>
+    <string name="benchmark_result_min">FPS tối thiểu</string>
+    <string name="benchmark_result_p99">FPS phân vị 99</string>
+    <string name="benchmark_result_stability">Độ ổn định</string>
+    <string name="benchmark_result_score">Điểm số</string>
+    <string name="benchmark_note">Kiểm tra thông lượng draw-call GPU thô (500 hình tứ × 15 giây). Điểm cao hơn = dư địa hiệu năng kết xuất tốt hơn.</string>
+    <string name="benchmark_select_renderers">Chọn các trình kết xuất để so sánh</string>
+    <string name="benchmark_select_all">Chọn tất cả</string>
+    <string name="benchmark_deselect_all">Bỏ chọn tất cả</string>
+    <string name="benchmark_select_minimum">Chọn ít nhất 1 trình kết xuất để bắt đầu</string>
+    <string name="benchmark_start">Bắt đầu Benchmark</string>
+    <string name="benchmark_running_renderer">Đang chạy Benchmark: %s</string>
+    <string name="benchmark_progress_of">%1$d / %2$d</string>
+    <string name="benchmark_comparison_title">Kết quả so sánh</string>
+    <string name="benchmark_score_label">Điểm: %d</string>
+    <string name="benchmark_col_renderer">Trình kết xuất</string>
+    <string name="benchmark_col_avg">Trung bình</string>
+    <string name="benchmark_col_min">Tối thiểu</string>
+    <string name="benchmark_col_p99">P99</string>
+    <string name="benchmark_col_stab">Ổn định%%</string>
+    <string name="benchmark_run_again">Chạy lại</string>
+</resources>

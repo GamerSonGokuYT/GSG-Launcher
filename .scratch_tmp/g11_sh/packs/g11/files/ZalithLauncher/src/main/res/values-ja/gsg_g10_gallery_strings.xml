@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_gallery_open">Open animated theme collection</string>
+    <string name="gsg_gallery_title">Animated themes (%1$d)</string>
+    <string name="gsg_gallery_empty">No videos found. Put .mp4 files into assets/gsg_wallpapers/ and rebuild.</string>
+    <string name="gsg_gallery_applied">Wallpaper applied</string>
+    <string name="gsg_gallery_apply_wallpaper">Apply as wallpaper</string>
+    <string name="gsg_gallery_apply_both">Apply wallpaper and its color theme</string>
+    <string name="gsg_gallery_apply_both_active">Apply wallpaper (color theme already active)</string>
+</resources>

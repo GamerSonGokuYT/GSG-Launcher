@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_renderer_fps_limit_title">Frame Rate Limit</string>
+    <string name="settings_renderer_fps_limit_summary">Caps the frame rate to save battery and reduce heat. When enabled, defaults to your screen\'s refresh rate</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_g9_export_title">Export settings</string>
+    <string name="gsg_g9_export_summary">Saves launcher settings to a file you choose. Accounts, tokens, passwords and API keys are never included.</string>
+    <string name="gsg_g9_import_title">Import settings</string>
+    <string name="gsg_g9_import_summary">Loads settings from an exported file. Accounts are not touched.</string>
+    <string name="gsg_g9_export_done">Exported %d settings</string>
+    <string name="gsg_g9_import_done">Applied %d settings. Restart the launcher to see all changes.</string>
+    <string name="gsg_g9_transfer_failed">The operation failed (invalid or unreadable file)</string>
+</resources>

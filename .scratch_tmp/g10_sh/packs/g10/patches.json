@@ -1,0 +1,164 @@
+{
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/activities/MainActivity.kt": [
+[
+"\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        //处理外部导入\n        val isImporting = handleImportIfNeeded(intent)\n\n",
+"\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        lifecycle.addObserver(com.movtery.zalithlauncher.gsg.GsgPowerGuard.LauncherWatcher(this))\n        //处理外部导入\n        val isImporting = handleImportIfNeeded(intent)\n\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/activities/ErrorActivity.kt": [
+[
+"import androidx.compose.material3.Surface\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.unit.dp\nimport com.jakewharton.processphoenix.ProcessPhoenix\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.context.COPY_LABEL_LINK\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashAnalyzer\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashContext\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashTip\n",
+"import androidx.compose.material3.Surface\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.getValue\nimport androidx.compose.runtime.mutableStateOf\nimport androidx.compose.runtime.remember\nimport androidx.compose.runtime.setValue\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.unit.dp\nimport com.jakewharton.processphoenix.ProcessPhoenix\nimport com.movtery.zalithlauncher.R\nimport com.movtery.zalithlauncher.context.COPY_LABEL_LINK\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashAction\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashAnalyzer\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashContext\nimport com.movtery.zalithlauncher.game.crash_analysis.CrashTip\n"
+],
+[
+"        val canRestart: Boolean = extras.getBoolean(BUNDLE_CAN_RESTART, true)\n        val logExists = logFile.exists() && logFile.isFile\n\n        val crashTips = if (jvmCrash != null && logExists) {\n            try {\n                CrashAnalyzer.analyze(\n                    CrashContext(\n                        exitCode = jvmCrash.code,\n                        isSignal = jvmCrash.isSignal,\n                        allocatedRamMb = jvmCrash.allocatedRamMb,\n                        renderer = jvmCrash.renderer,\n                        javaVersion = jvmCrash.javaVersion,\n                        gameHome = jvmCrash.gameHome,\n                        logContent = logFile.readText(),\n                        mods = ModScanner.scanMods(jvmCrash.gameHome)\n                    )\n                )\n            } catch (_: Exception) {\n                emptyList()\n            }\n        } else {\n            emptyList()\n        }\n\n        setContent {\n            ZalithLauncherTheme {\n",
+"        val canRestart: Boolean = extras.getBoolean(BUNDLE_CAN_RESTART, true)\n        val logExists = logFile.exists() && logFile.isFile\n\n        var gsgCrashCtxHolder: CrashContext? = null\n        val crashTips = if (jvmCrash != null && logExists) {\n            try {\n                val builtCtx = CrashContext(\n                        exitCode = jvmCrash.code,\n                        isSignal = jvmCrash.isSignal,\n                        allocatedRamMb = jvmCrash.allocatedRamMb,\n                        renderer = jvmCrash.renderer,\n                        javaVersion = jvmCrash.javaVersion,\n                        gameHome = jvmCrash.gameHome,\n                        logContent = logFile.readText(),\n                        mods = ModScanner.scanMods(jvmCrash.gameHome)\n                )\n                gsgCrashCtxHolder = builtCtx\n                val advice = runCatching { com.movtery.zalithlauncher.gsg.GsgCrashAdvisor.advise(this, builtCtx) }.getOrDefault(emptyList())\n                advice + CrashAnalyzer.analyze(builtCtx)\n            } catch (_: Exception) {\n                emptyList()\n            }\n        } else {\n            emptyList()\n        }\n\n        val gsgCrashCtx = gsgCrashCtxHolder\n\n        setContent {\n            ZalithLauncherTheme {\n"
+],
+[
+"                        )\n                        if (crashTips.isNotEmpty()) {\n                            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))\n                            CrashTipsSection(tips = crashTips)\n                        }\n                    }\n                }\n            }\n        }\n    }\n\n    @Composable\n    private fun ColumnScope.CrashTipsSection(tips: List<CrashTip>) {\n        val mainCrash = tips.filter { it.severity == Severity.ERROR }\n        val foundErrors = tips.filter { it.severity != Severity.ERROR }\n\n",
+"                        )\n                        if (crashTips.isNotEmpty()) {\n                            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))\n                            CrashTipsSection(tips = crashTips, crashCtx = gsgCrashCtx)\n                        }\n                    }\n                }\n            }\n        }\n    }\n\n    @Composable\n    private fun ColumnScope.CrashTipsSection(tips: List<CrashTip>, crashCtx: CrashContext?) {\n        val mainCrash = tips.filter { it.severity == Severity.ERROR }\n        val foundErrors = tips.filter { it.severity != Severity.ERROR }\n\n"
+],
+[
+"                color = MaterialTheme.colorScheme.error\n            )\n            mainCrash.forEach { tip ->\n                CrashTipItem(tip)\n            }\n        }\n\n",
+"                color = MaterialTheme.colorScheme.error\n            )\n            mainCrash.forEach { tip ->\n                CrashTipItem(tip, crashCtx)\n            }\n        }\n\n"
+],
+[
+"                style = MaterialTheme.typography.titleSmall\n            )\n            foundErrors.forEach { tip ->\n                CrashTipItem(tip)\n            }\n        }\n    }\n\n    @Composable\n    private fun ColumnScope.CrashTipItem(tip: CrashTip) {\n        val severityColor = when (tip.severity) {\n            Severity.ERROR -> MaterialTheme.colorScheme.error\n            Severity.WARNING -> MaterialTheme.colorScheme.tertiary\n",
+"                style = MaterialTheme.typography.titleSmall\n            )\n            foundErrors.forEach { tip ->\n                CrashTipItem(tip, crashCtx)\n            }\n        }\n    }\n\n    @Composable\n    private fun ColumnScope.CrashTipItem(tip: CrashTip, crashCtx: CrashContext?) {\n        val severityColor = when (tip.severity) {\n            Severity.ERROR -> MaterialTheme.colorScheme.error\n            Severity.WARNING -> MaterialTheme.colorScheme.tertiary\n"
+],
+[
+"            style = MaterialTheme.typography.bodySmall,\n            color = MaterialTheme.colorScheme.primary\n        )\n    }\n\n    private data class ErrorMessage(\n",
+"            style = MaterialTheme.typography.bodySmall,\n            color = MaterialTheme.colorScheme.primary\n        )\n        // GSG: tek dokunuşluk düzeltme düğmesi\n        if (tip.action != CrashAction.NONE && crashCtx != null) {\n            var done by remember { mutableStateOf(false) }\n            androidx.compose.material3.FilledTonalButton(\n                enabled = !done,\n                onClick = {\n                    val ok = com.movtery.zalithlauncher.gsg.GsgCrashAdvisor.apply(crashCtx, tip)\n                    done = ok\n                    android.widget.Toast.makeText(\n                        this@ErrorActivity,\n                        getString(if (ok) R.string.gsg_g10_applied else R.string.gsg_g10_apply_failed),\n                        android.widget.Toast.LENGTH_LONG\n                    ).show()\n                }\n            ) {\n                Text(tip.actionLabel)\n            }\n        }\n    }\n\n    private data class ErrorMessage(\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/elements/LauncherElements.kt": [
+[
+"    val opacity = LauncherSettings.launcherBackgroundOpacity.state\n    val backgroundMode = LauncherSettings.backgroundBlurType.state == BackgroundBlur.Background\n    //GSG: benchmark vb. sırasında animasyonlu arka plan (video/GIF) tamamen durdurulur\n    val animPaused = GsgPerfState.pauseAnimatedBackground\n    val contentKind = when {\n        !viewModel.isValid -> BackgroundContentKind.NONE\n        animPaused && (viewModel.isVideo || viewModel.isAnimatedImage) -> BackgroundContentKind.NONE\n",
+"    val opacity = LauncherSettings.launcherBackgroundOpacity.state\n    val backgroundMode = LauncherSettings.backgroundBlurType.state == BackgroundBlur.Background\n    //GSG: benchmark vb. sırasında animasyonlu arka plan (video/GIF) tamamen durdurulur\n    val animPaused = GsgPerfState.animatedPaused\n    val contentKind = when {\n        !viewModel.isValid -> BackgroundContentKind.NONE\n        animPaused && (viewModel.isVideo || viewModel.isAnimatedImage) -> BackgroundContentKind.NONE\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/settings/GameSettingsScreen.kt": [
+[
+"                        }\n                    )\n\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Middle,\n",
+"                        }\n                    )\n\n                    ListSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Middle,\n                        unit = GameSettings.gsgProfile,\n                        items = com.movtery.zalithlauncher.setting.enums.GsgProfile.entries,\n                        title = stringResource(R.string.gsg_g10_profile_title),\n                        summary = stringResource(R.string.gsg_g10_profile_summary),\n                        getItemText = { stringResource(it.textRes) },\n                        onValueChange = { com.movtery.zalithlauncher.gsg.GsgProfiles.apply(it) }\n                    )\n\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Middle,\n                        unit = GameSettings.gsgThermalGuard,\n                        title = stringResource(R.string.gsg_g10_thermal_title),\n                        summary = stringResource(R.string.gsg_g10_thermal_summary)\n                    )\n\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Middle,\n                        unit = GameSettings.gsgBatterySaver,\n                        title = stringResource(R.string.gsg_g10_battery_title),\n                        summary = stringResource(R.string.gsg_g10_battery_summary)\n                    )\n\n                    SwitchSettingsCard(\n                        modifier = Modifier.fillMaxWidth(),\n                        position = CardPosition.Middle,\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/HomeGrid.kt": [
+[
+"import com.movtery.zalithlauncher.ui.screens.content.home.widget.AddWidgetDialog\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgetStore\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgets\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.WidgetEditHost\nimport com.movtery.zalithlauncher.ui.theme.cardColor\nimport com.movtery.zalithlauncher.ui.theme.onCardColor\n",
+"import com.movtery.zalithlauncher.ui.screens.content.home.widget.AddWidgetDialog\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgetStore\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.HomeWidgets\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.WidgetAppearance\nimport com.movtery.zalithlauncher.ui.screens.content.home.widget.WidgetEditHost\nimport com.movtery.zalithlauncher.ui.theme.cardColor\nimport com.movtery.zalithlauncher.ui.theme.onCardColor\n"
+],
+[
+"                state = state,\n                containerColor = cardColor(),\n                contentColor = onCardColor(),\n                cardBackground = { base ->\n                    base.backgroundGlass(\n                        blur = LauncherSettings.backgroundBlur.state,\n",
+"                state = state,\n                containerColor = cardColor(),\n                contentColor = onCardColor(),\n                cardAppearance = { id -> WidgetAppearance.of(id) },\n                cardBackground = { base ->\n                    base.backgroundGlass(\n                        blur = LauncherSettings.backgroundBlur.state,\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/HomeWidgets.kt": [
+[
+"            typeId = id,\n            defaultSpan = IntOffset(w, h),\n            limits = CardLimits(minWidth = minW, minHeight = minH, maxHeight = maxH),\n            content = { cardId -> content(cardId) }\n        ),\n        nameRes = name,\n        iconRes = icon\n",
+"            typeId = id,\n            defaultSpan = IntOffset(w, h),\n            limits = CardLimits(minWidth = minW, minHeight = minH, maxHeight = maxH),\n            content = { cardId -> WidgetAnimated(cardId) { content(cardId) } }\n        ),\n        nameRes = name,\n        iconRes = icon\n"
+],
+[
+"        entry(\"widget_play_month\", R.string.home_widget_play_month, R.drawable.ic_schedule_outlined) { PlayMonthWidgetContent(it) },\n        entry(\"widget_last_played\", R.string.home_widget_last_played, R.drawable.ic_schedule_outlined) { LastPlayedWidgetContent(it) },\n        entry(\"widget_most_played\", R.string.home_widget_most_played, R.drawable.ic_star_filled) { MostPlayedWidgetContent(it) },\n        entry(\"widget_version_count\", R.string.home_widget_version_count, R.drawable.ic_folder_filled) { VersionCountWidgetContent(it) },\n        // ---- Cihaz\n        entry(\"widget_battery\", R.string.home_widget_battery, R.drawable.ic_android_filled) { BatteryWidgetContent(it) },\n",
+"        entry(\"widget_play_month\", R.string.home_widget_play_month, R.drawable.ic_schedule_outlined) { PlayMonthWidgetContent(it) },\n        entry(\"widget_last_played\", R.string.home_widget_last_played, R.drawable.ic_schedule_outlined) { LastPlayedWidgetContent(it) },\n        entry(\"widget_most_played\", R.string.home_widget_most_played, R.drawable.ic_star_filled) { MostPlayedWidgetContent(it) },\n        entry(\"widget_mod_updates\", R.string.gsg_g10_widget_mod_updates, R.drawable.ic_download) { ModUpdatesWidgetContent(it) },\n        entry(\"widget_server_list\", R.string.gsg_g10_widget_servers, R.drawable.ic_info_filled, 10, 8, 6, 4) { ServerListWidgetContent(it) },\n        entry(\"widget_version_count\", R.string.home_widget_version_count, R.drawable.ic_folder_filled) { VersionCountWidgetContent(it) },\n        // ---- Cihaz\n        entry(\"widget_battery\", R.string.home_widget_battery, R.drawable.ic_android_filled) { BatteryWidgetContent(it) },\n"
+],
+[
+"    val cardTypes: List<CardType> = entries.map { it.type }\n\n    /** 该类型是否有可编辑的内容（调整态工具栏会显示“设置”按钮） */\n    fun isEditable(typeId: String?): Boolean =\n        typeId == NOTE || typeId == LINK || typeId == CHECKLIST || typeId == CUSTOM || typeId == MEDIA\n}\n",
+"    val cardTypes: List<CardType> = entries.map { it.type }\n\n    /** 该类型是否有可编辑的内容（调整态工具栏会显示“设置”按钮） */\n    fun isEditable(typeId: String?): Boolean = typeId != null && entries.any { it.type.typeId == typeId }\n\n    /** İçeriği ayrıca düzenlenebilen widget'lar */\n    fun hasContentEditor(typeId: String?): Boolean =\n        typeId == NOTE || typeId == LINK || typeId == CHECKLIST || typeId == CUSTOM || typeId == MEDIA\n}\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/WidgetsCustom.kt": [
+[
+"                    WidgetAction.ACCOUNT -> nav.toAccount()\n                    WidgetAction.SETTINGS -> nav.toSettings()\n                    WidgetAction.DOWNLOAD -> nav.toDownload()\n                    else -> if (title.isBlank() && text.isBlank() && !hasMedia) editing = true\n                }\n            }\n    ) {\n",
+"                    WidgetAction.ACCOUNT -> nav.toAccount()\n                    WidgetAction.SETTINGS -> nav.toSettings()\n                    WidgetAction.DOWNLOAD -> nav.toDownload()\n                    else -> editing = true\n                }\n            }\n    ) {\n"
+],
+[
+"private fun WidgetGif(file: File) {\n    // GIF kareleri çizim döngüsüyle ilerler; kare saati görünür olduğu sürece çalışır\n    val frameTick = remember { mutableIntStateOf(0) }\n    val paused = GsgPerfState.pauseAnimatedBackground\n    if (!paused) {\n        LaunchedEffect(Unit) {\n            while (isActive) {\n",
+"private fun WidgetGif(file: File) {\n    // GIF kareleri çizim döngüsüyle ilerler; kare saati görünür olduğu sürece çalışır\n    val frameTick = remember { mutableIntStateOf(0) }\n    val paused = GsgPerfState.animatedPaused\n    if (!paused) {\n        LaunchedEffect(Unit) {\n            while (isActive) {\n"
+],
+[
+"            prepare()\n        }\n    }\n    val paused = GsgPerfState.pauseAnimatedBackground\n    DisposableEffect(player, lifecycleOwner, paused) {\n        var started = false\n        val observer = LifecycleEventObserver { _, event ->\n",
+"            prepare()\n        }\n    }\n    val paused = GsgPerfState.animatedPaused\n    DisposableEffect(player, lifecycleOwner, paused) {\n        var started = false\n        val observer = LifecycleEventObserver { _, event ->\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/home/widget/HomeWidgetDialogs.kt": [
+[
+"/** 调整态工具栏“设置”按钮触发的小组件编辑 */\n@Composable\nfun WidgetEditHost(typeId: String, cardId: String, onDismiss: () -> Unit) {\n    when (typeId) {\n        HomeWidgets.NOTE -> NoteEditDialog(cardId, onDismiss)\n        HomeWidgets.LINK -> LinkEditDialog(cardId, onDismiss)\n",
+"/** 调整态工具栏“设置”按钮触发的小组件编辑 */\n@Composable\nfun WidgetEditHost(typeId: String, cardId: String, onDismiss: () -> Unit) {\n    // GSG: önce görünüm ayarları (şeffaflık/köşe/animasyon); içeriği olan widget'larda \"içeriği düzenle\" düğmesi\n    var editContent by remember(cardId) { mutableStateOf(false) }\n    if (!editContent) {\n        WidgetAppearanceDialog(\n            cardId = cardId,\n            onEditContent = if (HomeWidgets.hasContentEditor(typeId)) ({ editContent = true }) else null,\n            onDismiss = onDismiss\n        )\n        return\n    }\n    when (typeId) {\n        HomeWidgets.NOTE -> NoteEditDialog(cardId, onDismiss)\n        HomeWidgets.LINK -> LinkEditDialog(cardId, onDismiss)\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/screens/content/versions/ModsManagerScreen.kt": [
+[
+"            scope = viewModelScope,\n            waitForUserConfirm = { list ->\n                updateCount = list.size\n                emptyList()\n            }\n        ).also {\n            it.updateAll(\n                onUpdated = { silentUpdater = null },\n                onNoModUpdates = { updateCount = 0; silentUpdater = null },\n                onCancelled = { silentUpdater = null },\n                onError = { silentUpdater = null }\n            )\n",
+"            scope = viewModelScope,\n            waitForUserConfirm = { list ->\n                updateCount = list.size\n                com.movtery.zalithlauncher.gsg.GsgModUpdateCache.put(version.getVersionName(), list.size)\n                emptyList()\n            }\n        ).also {\n            it.updateAll(\n                onUpdated = { silentUpdater = null },\n                onNoModUpdates = {\n                    updateCount = 0\n                    com.movtery.zalithlauncher.gsg.GsgModUpdateCache.put(version.getVersionName(), 0)\n                    silentUpdater = null\n                },\n                onCancelled = { silentUpdater = null },\n                onError = { silentUpdater = null }\n            )\n"
+],
+[
+"                    singleLine = true,\n                    enabled = enabled,\n                )\n\n                if (hasModLoader && updateCount != null && updateCount > 0) {\n                    Surface(\n",
+"                    singleLine = true,\n                    enabled = enabled,\n                )\n\n                GsgModToolsButton(modsDir = modsDir, refresh = refresh)\n\n                if (hasModLoader && updateCount != null && updateCount > 0) {\n                    Surface(\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/gsg/GsgPerfState.kt": [
+[
+" */\nobject GsgPerfState {\n    var pauseAnimatedBackground by mutableStateOf(false)\n}\n",
+" */\nobject GsgPerfState {\n    var pauseAnimatedBackground by mutableStateOf(false)\n\n    /** Pil tasarruf modu etkin (bkz. GsgPowerGuard) */\n    var batterySaverActive by mutableStateOf(false)\n\n    /** Animasyonlu arka planlar/widget'lar durdurulmalı mı */\n    val animatedPaused: Boolean get() = pauseAnimatedBackground || batterySaverActive\n}\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/setting/GameSettings.kt": [
+[
+"    /** GSG: RAM otomatik ayarla (cihazdaki boş belleğe göre) */\n    val autoRamAllocation = boolSetting(\"gsgAutoRamAllocation\", false)\n\n    /** GSG: oyun iş parçacıklarını büyük (en hızlı) CPU çekirdeğine sabitle */\n    val forceBigCore = boolSetting(\"gsgForceBigCore\", false)\n\n",
+"    /** GSG: RAM otomatik ayarla (cihazdaki boş belleğe göre) */\n    val autoRamAllocation = boolSetting(\"gsgAutoRamAllocation\", false)\n\n    /** GSG: ısınma koruması (sıcaklık yüksekse FPS düşür) */\n    val gsgThermalGuard = boolSetting(\"gsgThermalGuard\", false)\n\n    /** GSG: pil tasarruf modu (pil %20 altı / sistem tasarruf modu: FPS 30, animasyonlu arka plan durur) */\n    val gsgBatterySaver = boolSetting(\"gsgBatterySaver\", false)\n\n    /** GSG: seçili performans profili */\n    val gsgProfile = enumSetting(\"gsgProfile\", com.movtery.zalithlauncher.setting.enums.GsgProfile.CUSTOM)\n\n    /** GSG: oyun iş parçacıklarını büyük (en hızlı) CPU çekirdeğine sabitle */\n    val forceBigCore = boolSetting(\"gsgForceBigCore\", false)\n\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/crash_analysis/ModScanner.kt": [
+[
+"        if (!modsDir.exists() || !modsDir.isDirectory) return emptyList()\n\n        return modsDir.listFiles { f -> f.extension == \"jar\" }\n            ?.mapNotNull { f -> parseModJar(f) }\n            ?: emptyList()\n    }\n\n",
+"        if (!modsDir.exists() || !modsDir.isDirectory) return emptyList()\n\n        return modsDir.listFiles { f -> f.extension == \"jar\" }\n            ?.mapNotNull { f -> parseModJar(f)?.copy(fileName = f.name) }\n            ?: emptyList()\n    }\n\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/crash_analysis/CrashTip.kt": [
+[
+"    val severity: Severity,\n    val title: String,\n    val description: String,\n    val solution: String\n) : Parcelable\n\nenum class Severity {\n    INFO,\n",
+"    val severity: Severity,\n    val title: String,\n    val description: String,\n    val solution: String,\n    /** GSG: tek dokunuşluk düzeltme (yoksa NONE) */\n    val action: CrashAction = CrashAction.NONE,\n    val actionArg: String = \"\",\n    val actionLabel: String = \"\"\n) : Parcelable\n\n/** GSG: çökme önerisi düğmelerinin yapabildiği işlemler */\nenum class CrashAction {\n    NONE,\n    /** actionArg = yeni RAM (MB) */\n    SET_RAM,\n    /** otomatik RAM'i aç */\n    AUTO_RAM,\n    /** actionArg = \"|\" ile ayrılmış mod dosya adları */\n    DISABLE_MODS\n}\n\nenum class Severity {\n    INFO,\n"
+],
+[
+"data class ModInfo(\n    val id: String,\n    val name: String,\n    val version: String\n)\n\ndata class CrashContext(\n",
+"data class ModInfo(\n    val id: String,\n    val name: String,\n    val version: String,\n    /** GSG: mods klasöründeki jar dosya adı */\n    val fileName: String = \"\"\n)\n\ndata class CrashContext(\n"
+]
+],
+"ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/launch/handler/GameHandler.kt": [
+[
+"    ) {\n        ZLBridge.setupBridgeWindow(surface)\n        ZLBridge.fpsLimitSet(if (RendererSettings.fpsLimitEnabled.getValue()) RendererSettings.fpsLimit.getValue() else 0)\n\n        MCOptions.setup(activity, version)\n\n",
+"    ) {\n        ZLBridge.setupBridgeWindow(surface)\n        ZLBridge.fpsLimitSet(if (RendererSettings.fpsLimitEnabled.getValue()) RendererSettings.fpsLimit.getValue() else 0)\n        com.movtery.zalithlauncher.gsg.GsgPowerGuard.startInGame(activity, scope)\n\n        MCOptions.setup(activity, version)\n\n"
+]
+],
+"CardGrid/src/main/kotlin/com/movtery/cardgrid/ui/CardGrid.kt": [
+[
+"/** 空槽描边的不透明度 */\nprivate const val SlotStrokeAlpha = 0.5f\n\n/**\n * 卡片网格容器\n * @param cardBackground 卡片内容的背景装饰，在卡片表面内部应用\n */\n@Composable\n",
+"/** 空槽描边的不透明度 */\nprivate const val SlotStrokeAlpha = 0.5f\n\n/** GSG: kart başına görünüm (alpha: 0..1 kart yüzeyi opaklığı, cornerDp: köşe yarıçapı; null = varsayılan) */\ndata class CardAppearance(val alpha: Float = 1f, val cornerDp: Float? = null)\n\n/**\n * 卡片网格容器\n * @param cardAppearance GSG: kart id'sine göre görünüm; null ise tüm kartlar varsayılan\n * @param cardBackground 卡片内容的背景装饰，在卡片表面内部应用\n */\n@Composable\n"
+],
+[
+"    containerColor: Color = MaterialTheme.colorScheme.surfaceBright,\n    contentColor: Color = MaterialTheme.colorScheme.onSurface,\n    cardBackground: (@Composable (Modifier) -> Modifier)? = null,\n) {\n    val hostDirection = LocalLayoutDirection.current\n    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {\n",
+"    containerColor: Color = MaterialTheme.colorScheme.surfaceBright,\n    contentColor: Color = MaterialTheme.colorScheme.onSurface,\n    cardBackground: (@Composable (Modifier) -> Modifier)? = null,\n    cardAppearance: ((String) -> CardAppearance)? = null,\n) {\n    val hostDirection = LocalLayoutDirection.current\n    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {\n"
+],
+[
+"            containerColor = containerColor,\n            contentColor = contentColor,\n            cardBackground = cardBackground,\n            contentDirection = hostDirection\n        )\n    }\n",
+"            containerColor = containerColor,\n            contentColor = contentColor,\n            cardBackground = cardBackground,\n            cardAppearance = cardAppearance,\n            contentDirection = hostDirection\n        )\n    }\n"
+],
+[
+"    containerColor: Color,\n    contentColor: Color,\n    cardBackground: (@Composable (Modifier) -> Modifier)?,\n    contentDirection: LayoutDirection\n) {\n    val density = LocalDensity.current\n",
+"    containerColor: Color,\n    contentColor: Color,\n    cardBackground: (@Composable (Modifier) -> Modifier)?,\n    cardAppearance: ((String) -> CardAppearance)?,\n    contentDirection: LayoutDirection\n) {\n    val density = LocalDensity.current\n"
+],
+[
+"                    containerColor = containerColor,\n                    contentColor = contentColor,\n                    cardBackground = cardBackground,\n                    contentDirection = contentDirection\n                )\n            }\n",
+"                    containerColor = containerColor,\n                    contentColor = contentColor,\n                    cardBackground = cardBackground,\n                    cardAppearance = cardAppearance,\n                    contentDirection = contentDirection\n                )\n            }\n"
+],
+[
+"    containerColor: Color,\n    contentColor: Color,\n    cardBackground: (@Composable (Modifier) -> Modifier)?,\n    contentDirection: LayoutDirection\n) {\n    val rectProvider: () -> Rect = { state.renderRectOf(card) }\n    val interaction = state.interactionOf(card.id)\n    val zIndex = when {\n",
+"    containerColor: Color,\n    contentColor: Color,\n    cardBackground: (@Composable (Modifier) -> Modifier)?,\n    cardAppearance: ((String) -> CardAppearance)?,\n    contentDirection: LayoutDirection\n) {\n    val appearance = cardAppearance?.invoke(card.id)\n    val translucent = appearance != null && appearance.alpha < 0.99f\n    val rectProvider: () -> Rect = { state.renderRectOf(card) }\n    val interaction = state.interactionOf(card.id)\n    val zIndex = when {\n"
+],
+[
+"            modifier = Modifier\n                .fillMaxSize()\n                .then(if (state.isSessionCard(card.id)) Modifier.graphicsLayer { alpha = GhostAlpha } else Modifier),\n            shape = card.type.shape ?: MaterialTheme.shapes.extraLarge,\n            containerColor = containerColor,\n            contentColor = contentColor,\n            cardBackground = cardBackground,\n            selected = adjusting\n        ) {\n            CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {\n",
+"            modifier = Modifier\n                .fillMaxSize()\n                .then(if (state.isSessionCard(card.id)) Modifier.graphicsLayer { alpha = GhostAlpha } else Modifier),\n            shape = appearance?.cornerDp?.let { androidx.compose.foundation.shape.RoundedCornerShape(it.dp) }\n                ?: card.type.shape ?: MaterialTheme.shapes.extraLarge,\n            containerColor = if (translucent) containerColor.copy(alpha = containerColor.alpha * appearance!!.alpha) else containerColor,\n            contentColor = contentColor,\n            // saydam kartta cam/blur arka planı kapatılır; yoksa opaklık görünmez\n            cardBackground = if (translucent) null else cardBackground,\n            selected = adjusting\n        ) {\n            CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {\n"
+]
+]
+}

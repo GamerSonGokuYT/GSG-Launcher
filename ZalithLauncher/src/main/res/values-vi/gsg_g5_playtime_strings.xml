@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play_time_last_played">Chơi lần cuối: %s</string>
+    <string name="play_time_total">Thời gian chơi: %s</string>
+    <string name="play_time_hours_minutes">%1$dh %2$dm</string>
+    <string name="play_time_minutes">%dm</string>
+</resources>

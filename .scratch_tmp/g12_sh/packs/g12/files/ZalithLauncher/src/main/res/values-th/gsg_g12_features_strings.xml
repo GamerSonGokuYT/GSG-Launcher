@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_touch_effect_title">Touch glass lens and sparks</string>
+    <string name="gsg_touch_effect_summary">While you hold your finger down, a glass lens follows it and sparks fly. Stops in battery saver.</string>
+    <string name="gsg_accent_title">Accent tone</string>
+    <string name="gsg_accent_summary">Overrides the accent colors of the selected theme.</string>
+    <string name="gsg_accent_theme_default">Theme default</string>
+</resources>

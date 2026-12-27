@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_widget_add">Widget ekle</string>
+    <string name="home_widget_add_title">Widget ekle</string>
+    <string name="home_widget_clock">Saat</string>
+    <string name="home_widget_playtime">Oyun süresi</string>
+    <string name="home_widget_note">Not</string>
+    <string name="home_widget_link">Bağlantı</string>
+    <string name="home_widget_note_hint">Not yazmak için dokunun</string>
+    <string name="home_widget_note_edit_title">Notu düzenle</string>
+    <string name="home_widget_note_label">Not</string>
+    <string name="home_widget_link_edit_title">Bağlantıyı düzenle</string>
+    <string name="home_widget_link_title_label">Başlık (isteğe bağlı)</string>
+    <string name="home_widget_link_url_label">Bağlantı (https://...)</string>
+    <string name="home_widget_link_empty">Bağlantı ayarlamak için dokunun</string>
+    <string name="home_widget_link_invalid">Yalnızca http ve https bağlantılarına izin verilir</string>
+    <string name="home_widget_playtime_week">Son 7 gün</string>
+</resources>

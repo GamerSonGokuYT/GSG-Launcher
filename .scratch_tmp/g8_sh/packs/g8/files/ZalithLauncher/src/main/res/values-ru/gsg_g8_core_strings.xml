@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_g8_auto_ram_title">Automatic RAM</string>
+    <string name="gsg_g8_auto_ram_summary">Picks the memory allocation from the free RAM at launch (about 60%, min 1 GB). Versions with their own RAM value keep it.</string>
+    <string name="gsg_g8_big_core_title">Force big CPU cores</string>
+    <string name="gsg_g8_big_core_summary">Pins the game to the fastest CPU cores. May improve FPS on some devices, may raise heat on others.</string>
+    <string name="gsg_g8_mod_updates">%d updates</string>
+</resources>

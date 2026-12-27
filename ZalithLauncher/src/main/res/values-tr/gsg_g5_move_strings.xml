@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="versions_manage_move_versions">Sürümleri Taşı</string>
+    <string name="versions_manage_move_versions_select_versions">Taşınacak sürümleri seç</string>
+    <string name="versions_manage_move_versions_select_target">Hedef oyun klasörünü seç</string>
+    <string name="versions_manage_move_versions_summary">Taşımayı incele</string>
+    <string name="versions_manage_move_versions_progress">Sürümler taşınıyor…</string>
+    <string name="versions_manage_move_versions_no_versions">Sürüm bulunamadı (sürümlerin hiçbirinde sürüm izolasyonu olmayabilir)</string>
+    <string name="versions_manage_move_versions_version_count">%1$d sürüm seçildi</string>
+    <string name="versions_manage_move_versions_next">İleri</string>
+    <string name="versions_manage_move_versions_finish">Bitir</string>
+    <string name="versions_manage_move_versions_from">Kaynak</string>
+    <string name="versions_manage_move_versions_to">Hedef</string>
+    <string name="versions_manage_move_versions_moving">%1$s taşınıyor…</string>
+    <string name="versions_manage_move_versions_done">Taşıma tamamlandı</string>
+    <string name="versions_manage_move_versions_failed">Taşıma başarısız</string>
+    <string name="generic_default">Varsayılan</string>
+</resources>

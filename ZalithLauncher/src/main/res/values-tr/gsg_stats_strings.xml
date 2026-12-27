@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_game_stats">Oyun İstatistikleri</string>
+    <string name="stats_no_data">Henüz veri yok</string>
+    <string name="stats_today">Bugün</string>
+    <string name="stats_month">Bu Ay</string>
+    <string name="stats_all_time">Tüm Zamanlar</string>
+    <string name="stats_most_played">En Çok Oynanan</string>
+    <string name="stats_play_time_title">Oyun Süresi İstatistikleri</string>
+    <string name="rank_novice">Çaylak</string>
+    <string name="rank_player">Oyuncu</string>
+    <string name="rank_experienced">Deneyimli</string>
+    <string name="rank_veteran">Usta</string>
+    <string name="rank_master">Üstat</string>
+    <string name="rank_legend">Efsane</string>
+    <string name="play_time_format">Oyun Süresi: %s Saat</string>
+</resources>

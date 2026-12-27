@@ -1,0 +1,16 @@
+ZalithLauncher\src\main\java\com\movtery\zalithlauncher\gsg\GsgSettingsTransfer.kt
+ZalithLauncher\src\main\res\values\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-ar\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-es\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-fil\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-in\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-it\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-ja\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-ko\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-pt-rBR\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-ru\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-th\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-tr\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-vi\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-zh-rCN\gsg_g9_settings_strings.xml
+ZalithLauncher\src\main\res\values-zh-rTW\gsg_g9_settings_strings.xml

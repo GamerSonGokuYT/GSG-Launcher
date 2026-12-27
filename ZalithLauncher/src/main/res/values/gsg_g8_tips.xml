@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="home_widget_tips">
+        <item>Sneak while placing blocks near edges to avoid falling.</item>
+        <item>A bucket of water placed on the ground cancels fall damage.</item>
+        <item>Carry a few torches or a lantern before going into caves.</item>
+        <item>Sleeping in a bed sets your spawn point.</item>
+        <item>Use a Silk Touch pickaxe to collect ore blocks and glass intact.</item>
+        <item>Crouch on the edge of a boat to stay steady while fishing.</item>
+        <item>Allocate enough RAM for heavy modpacks, but not all of it.</item>
+        <item>Lower the render distance if the game stutters.</item>
+        <item>Back up your worlds before updating mods.</item>
+        <item>Keep an ender chest for your most valuable items.</item>
+        <item>Villagers restock trades when they can reach their workstation.</item>
+        <item>Smelt ore with a blast furnace for double speed.</item>
+    </string-array>
+</resources>

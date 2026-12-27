@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gsg_live_glass_title">Live glass on animated backgrounds</string>
+    <string name="gsg_live_glass_summary">Refreshes the glass effect every frame over video/GIF backgrounds (Full mode only). Looks nicer but is heavy and can lower FPS or freeze weaker devices. Off is recommended.</string>
+</resources>
