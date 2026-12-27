@@ -1,0 +1,63 @@
+[
+  {
+    "file": "1.mp4",
+    "tr": "Altın Bulutlar",
+    "en": "Golden Clouds",
+    "theme": "golden_clouds",
+    "preview": "previews/1.jpg"
+  },
+  {
+    "file": "2.mp4",
+    "tr": "Kılıç Ustası Musashi",
+    "en": "Swordsman Musashi",
+    "seed": "#788296",
+    "accent": "#C8D0E0",
+    "accent2": "#B0463C",
+    "preview": "previews/2.jpg"
+  },
+  {
+    "file": "3.mp4",
+    "tr": "Yıldızlı Orman Gecesi",
+    "en": "Starry Forest Night",
+    "seed": "#6E7891",
+    "accent": "#C4CCE0",
+    "accent2": "#8FA3C7",
+    "preview": "previews/3.jpg"
+  },
+  {
+    "file": "4.mp4",
+    "tr": "Işıldayan Kılıç",
+    "en": "Gleaming Blade",
+    "seed": "#7C8AA6",
+    "accent": "#E6ECF8",
+    "accent2": "#7FB2FF",
+    "preview": "previews/4.jpg"
+  },
+  {
+    "file": "5.mp4",
+    "tr": "Kızıl Bulut Pelerini",
+    "en": "Red Cloud Cloak",
+    "seed": "#2F404A",
+    "accent": "#D2473A",
+    "accent2": "#4F7F8F",
+    "preview": "previews/5.jpg"
+  },
+  {
+    "file": "6.mp4",
+    "tr": "Işık Yarığı",
+    "en": "Light Rift",
+    "seed": "#788296",
+    "accent": "#E2E6EE",
+    "accent2": "#96A0B4",
+    "preview": "previews/6.jpg"
+  },
+  {
+    "file": "7.mp4",
+    "tr": "Yıkıntıların Kralı",
+    "en": "King of the Ruins",
+    "seed": "#5A5560",
+    "accent": "#D8B070",
+    "accent2": "#9B2238",
+    "preview": "previews/7.jpg"
+  }
+]
